@@ -1,1 +1,203 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>OUT FUN</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root {
+ --bg:#090909;--panel:#171717;--gold:#d8b66a;
+ --muted:#aaa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;
+font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#111;
+border-bottom:1px solid #6f562a}
+.logo{font-size:30px;font-weight:900;color:var(--gold);
+letter-spacing:4px}
+.tagline{color:#aaa;font-size:11px;letter-spacing:2px}
+.hero{padding:25px 20px}
+h1{font-size:27px;margin:5px 0 10px}
+.gold{color:var(--gold)}
+.search{display:flex;gap:8px;margin-top:20px}
+input,select{background:#222;color:white;border:1px solid #806532;
+padding:14px;border-radius:10px;min-width:0}
+input{flex:1}
+button{background:var(--gold);color:#111;border:0;
+border-radius:10px;padding:13px;font-weight:bold}
+h2{font-size:19px;margin:20px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;padding:0 15px}
+.category{background:var(--panel);border:1px solid #393027;
+border-radius:14px;padding:20px 12px;text-align:center;
+color:white;font-size:16px}
+.category span{display:block;font-size:30px;margin-bottom:10px}
+.category.active{border:1px solid var(--gold);
+background:#292215}
+#map{height:320px;margin:15px;border-radius:15px;
+border:1px solid #806532}
+.results{padding:10px 15px}
+.place{background:var(--panel);padding:16px;
+border-radius:12px;margin-bottom:10px;
+border:1px solid #332b20}
+.place h3{margin:0 0 8px;color:var(--gold)}
+.small{color:var(--muted);font-size:13px}
+.action{margin-top:12px}
+footer{text-align:center;padding:25px;color:var(--gold);
+font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">OUT FUN</div>
+ <div class="tagline">YOUR CITY. YOUR FUN.</div>
+</header>
+
+<section class="hero">
+ <h1>Que faire <span class="gold">aujourd'hui ?</span></h1>
+ <p class="small">Toutes les sorties autour de vous.</p>
+ <button onclick="locate()" style="width:100%">
+ 📍 ME LOCALISER
+ </button>
+ <div class="search">
+  <input id="city" placeholder="Ville ou code postal">
+  <button onclick="searchCity()">OK</button>
+ </div>
+ <p class="small" id="location">Localisation non activée</p>
+</section>
+
+<h2>EXPLORER LES SORTIES</h2>
+<section class="categories">
+ <button class="category" onclick="choose('cinema',this)">
+ <span>🎬</span>Cinéma</button>
+ <button class="category" onclick="choose('restaurant',this)">
+ <span>🍽️</span>Restaurants</button>
+ <button class="category" onclick="choose('bowling',this)">
+ <span>🎳</span>Bowling</button>
+ <button class="category" onclick="choose('laser',this)">
+ <span>🔫</span>Laser Game</button>
+ <button class="category" onclick="choose('escape',this)">
+ <span>🔐</span>Escape Game</button>
+ <button class="category" onclick="choose('loisir',this)">
+ <span>🎡</span>Loisirs</button>
+ <button class="category" onclick="choose('sport',this)">
+ <span>⚽</span>Sports</button>
+ <button class="category" onclick="choose('nature',this)">
+ <span>🌳</span>Nature</button>
+</section>
+
+<h2>CARTE DES SORTIES</h2>
+<div id="map"></div>
+<h2>À PROXIMITÉ</h2>
+<div class="results" id="results">
+ <p class="small">Active la localisation pour découvrir les établissements autour de toi.</p>
+</div>
+
+<footer>OUT FUN © 2026<br>EVERYWHERE IS AN ADVENTURE</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let map=L.map('map').setView([43.78,1.35],10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ attribution:'© OpenStreetMap'
+}).addTo(map);
+
+let currentLat=null,currentLon=null;
+let selected='';
+
+function locate(){
+ document.getElementById('location').textContent='Recherche GPS...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+ currentLat=pos.coords.latitude;
+ currentLon=pos.coords.longitude;
+ map.setView([currentLat,currentLon],13);
+ L.marker([currentLat,currentLon]).addTo(map)
+ .bindPopup('Vous êtes ici').openPopup();
+ document.getElementById('location').textContent='📍 Position trouvée';
+ loadPlaces();
+ },()=>document.getElementById('location').textContent=
+ 'GPS indisponible. Autorise la localisation dans Safari.',
+ {enableHighAccuracy:true,timeout:15000});
+}
+
+function choose(type,el){
+ selected=type;
+ document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+ el.classList.add('active');
+ if(currentLat!==null)loadPlaces();
+ else document.getElementById('results').innerHTML=
+ '<p class="small">Active d’abord la localisation GPS.</p>';
+}
+
+function searchCity(){
+ let city=document.getElementById('city').value.trim();
+ if(!city)return;
+ fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(city))
+ .then(r=>r.json()).then(data=>{
+ if(!data.length){alert('Ville introuvable');return;}
+ currentLat=Number(data[0].lat);
+ currentLon=Number(data[0].lon);
+ map.setView([currentLat,currentLon],13);
+ L.marker([currentLat,currentLon]).addTo(map).bindPopup(city).openPopup();
+ document.getElementById('location').textContent='📍 '+city;
+ loadPlaces();
+ }).catch(()=>alert('Recherche impossible'));
+}
+
+async function loadPlaces(){
+ if(currentLat===null)return;
+ let tags={
+ cinema:'node["amenity"="cinema"]',
+ restaurant:'node["amenity"="restaurant"]',
+ bowling:'node["leisure"="bowling_alley"]',
+ laser:'node["leisure"="sports_centre"]',
+ escape:'node["leisure"="escape_game"]',
+ loisir:'node["leisure"="amusement_arcade"]',
+ sport:'node["leisure"="sports_centre"]',
+ nature:'node["leisure"="park"]'
+ };
+ let query='[out:json][timeout:20];('+tags[selected]+
+ '(around:15000,'+currentLat+','+currentLon+'););out center;';
+ document.getElementById('results').innerHTML=
+ '<p class="small">Recherche des établissements...</p>';
+ try{
+ let response=await fetch('https://overpass-api.de/api/interpreter',{
+ method:'POST',body:query
+ });
+ let data=await response.json();
+ document.getElementById('results').innerHTML='';
+ if(!data.elements.length){
+ document.getElementById('results').innerHTML=
+ '<p class="small">Aucun établissement trouvé dans cette catégorie.</p>';
+ return;
+ }
+ data.elements.forEach(place=>{
+ let lat=place.lat||place.center?.lat;
+ let lon=place.lon||place.center?.lon;
+ let name=place.tags?.name||'Établissement sans nom';
+ let marker=L.marker([lat,lon]).addTo(map).bindPopup(name);
+ let div=document.createElement('div');
+ div.className='place';
+ div.innerHTML='<h3></h3><div class="small">📍 Établissement à proximité</div>';
+ div.querySelector('h3').textContent=name;
+ let link=document.createElement('a');
+ link.href='https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon;
+ link.target='_blank';link.rel='noopener';
+ link.textContent='Voir l’itinéraire';
+ link.style.color='#d8b66a';
+ div.appendChild(link);
+ document.getElementById('results').appendChild(div);
+ });
+ }catch(e){
+ document.getElementById('results').innerHTML=
+ '<p class="small">Recherche momentanément indisponible.</p>';
+ }
+}
+</script>
+</body>
+</html>
+
