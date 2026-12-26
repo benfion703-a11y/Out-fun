@@ -9,117 +9,40 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080808;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;
- padding:30px 15px 20px;
- background:linear-gradient(#17130b,#080808);
- border-bottom:1px solid #b99342;
-}
-.logo{
- font-size:42px;
- font-weight:900;
- color:#e7bd60;
- letter-spacing:3px;
- text-shadow:0 0 18px #a77a22;
-}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 15px 20px;background:linear-gradient(#17130b,#080808);border-bottom:1px solid #b99342}
+.logo{font-size:42px;font-weight:900;color:#e7bd60;letter-spacing:3px;text-shadow:0 0 18px #a77a22}
 header p{color:#d8b45d;font-style:italic}
-.location{
- margin:15px auto;
- padding:14px;
- max-width:350px;
- border:2px solid #d5aa4c;
- border-radius:40px;
- color:#f1ce78;
- background:#111;
- font-size:17px;
-}
-h2{
- color:#e5bd66;
- text-align:center;
- font-size:19px;
- letter-spacing:2px;
- margin:25px 0 15px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
- padding:12px;
-}
-.card{
- position:relative;
- height:190px;
- border:2px solid #c69b42;
- border-radius:17px;
- overflow:hidden;
- background:#171717;
- cursor:pointer;
- box-shadow:0 0 12px #9b762b33;
-}
-.card img{
- width:100%;
- height:100%;
- object-fit:cover;
- transition:transform .3s;
-}
-.card:active img{transform:scale(1.07)}
-.card:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(transparent 25%,rgba(0,0,0,.9));
-}
-.card span{
- position:absolute;
- bottom:17px;
- left:8px;
- right:8px;
- z-index:2;
- color:#ffdc80;
- font-weight:900;
- font-size:16px;
- text-align:center;
- text-shadow:0 2px 5px black;
-}
-.card small{
- display:block;
- font-size:11px;
- margin-top:5px;
- color:white;
-}
-button{
- background:#17130b;
- color:#eac66e;
- border:1px solid #d5aa4c;
- border-radius:25px;
- padding:12px 20px;
- font-weight:bold;
-}
+.location{margin:15px auto;padding:14px;max-width:350px;border:2px solid #d5aa4c;border-radius:40px;color:#f1ce78;background:#111;font-size:17px}
+h2{color:#e5bd66;text-align:center;font-size:19px;letter-spacing:2px;margin:25px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.card{position:relative;height:175px;border:2px solid #c69b42;border-radius:17px;overflow:hidden;background:#171717;cursor:pointer;box-shadow:0 0 12px #9b762b33}
+.card img{width:100%;height:100%;object-fit:cover}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,0,0,.9))}
+.card span{position:absolute;bottom:17px;left:8px;right:8px;z-index:2;color:#ffdc80;font-weight:900;font-size:15px;text-align:center;text-shadow:0 2px 5px black}
+.card small{display:block;font-size:11px;margin-top:5px;color:white}
+button{background:#17130b;color:#eac66e;border:1px solid #d5aa4c;border-radius:25px;padding:12px 20px;font-weight:bold;cursor:pointer}
 .center{text-align:center;margin:20px}
-footer{
- text-align:center;
- padding:30px;
- color:#b99a55;
- font-size:12px;
-}
+footer{text-align:center;padding:30px;color:#b99a55;font-size:12px}
+#results{padding:12px}
+.place{background:#151515;border:1px solid #b99342;border-radius:13px;padding:15px;margin-bottom:12px}
+.place h3{color:#f1ce78;margin:0 0 8px}
+.place p{font-size:13px;color:#ddd;line-height:1.5}
+.place button{margin:5px 5px 0 0}
+#modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modalbox{background:#151515;border:2px solid #d5aa4c;border-radius:18px;padding:22px;text-align:center;width:100%;max-width:350px}
+.modalbox h3{color:#f1ce78}
+.modalbox button{display:block;width:100%;margin:12px 0}
+.close{background:#333;color:white}
+.status{text-align:center;color:#eac66e;padding:10px;font-size:14px}
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="logo">♛ OUT-FUN</div>
 <p>Sortir • Découvrir • Profiter</p>
-
-<button class="location" onclick="localiser()">
-📍 AUTOUR DE MOI
-</button>
+<button class="location" onclick="localiser()">📍 AUTOUR DE MOI</button>
 </header>
 
 <h2>✦ QUE FAIRE AUJOURD'HUI ? ✦</h2>
@@ -141,7 +64,7 @@ footer{
 <span>🎳 BOWLING<small>À vous de jouer !</small></span>
 </div>
 
-<div class="card" onclick="chercher('salles de jeux et loisirs')">
+<div class="card" onclick="chercher('jeux et loisirs')">
 <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700">
 <span>🎮 JEUX & LOISIRS<small>Amusement et détente</small></span>
 </div>
@@ -156,53 +79,177 @@ footer{
 <span>🏞️ SORTIES & ACTIVITÉS<small>Explorer et découvrir</small></span>
 </div>
 
+<div class="card" onclick="chercher('escape games')">
+<img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700">
+<span>🔐 ESCAPE GAME<small>Enquêtes et énigmes</small></span>
+</div>
+
+<div class="card" onclick="chercher('théâtres')">
+<img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=700">
+<span>🎭 THÉÂTRE<small>Spectacles et pièces</small></span>
+</div>
+
+<div class="card" onclick="chercher('salles de concert')">
+<img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700">
+<span>🎤 SALLE DE CONCERT<small>Musique et spectacles</small></span>
+</div>
+
 </div>
 
 <div class="center">
-<button onclick="chercher('activités autour de moi')">
-DÉCOUVRIR LES SORTIES
-</button>
+<button onclick="chercher('activités autour de moi')">DÉCOUVRIR LES SORTIES</button>
 </div>
 
-<footer>
-♛ OUT-FUN ♛<br>
-VOTRE UNIVERS DE SORTIES
-</footer>
+<div id="status" class="status"></div>
+<div id="results"></div>
+
+<div id="modal">
+<div class="modalbox">
+<h3 id="placeName">Destination</h3>
+<p id="placeAddress"></p>
+<button id="wazeBtn">📍 OUVRIR DANS WAZE</button>
+<button id="callBtn">📞 APPELER</button>
+<button class="close" onclick="fermerModal()">FERMER</button>
+</div>
+</div>
+
+<footer>♛ OUT-FUN ♛<br>VOTRE UNIVERS DE SORTIES</footer>
 
 <script>
 let position=null;
+let destination=null;
+
+const recherches={
+"restaurants":[["amenity","restaurant"]],
+"cinémas":[["amenity","cinema"]],
+"bowling":[["leisure","bowling_alley"]],
+"jeux et loisirs":[["leisure","amusement_arcade"]],
+"karting":[["sport","karting"]],
+"parcs de loisirs et activités":[["leisure","amusement_park"],["leisure","water_park"]],
+"escape games":[["leisure","escape_game"]],
+"théâtres":[["amenity","theatre"]],
+"salles de concert":[["amenity","music_venue"],["amenity","concert_hall"]],
+"activités autour de moi":[["amenity","restaurant"],["amenity","cinema"],["leisure","bowling_alley"]]
+};
 
 function localiser(){
+ const status=document.getElementById("status");
+ status.textContent="Recherche de ta position...";
  if(!navigator.geolocation){
-  alert("Géolocalisation indisponible.");
+  status.textContent="Géolocalisation indisponible.";
   return;
  }
- navigator.geolocation.getCurrentPosition(
-  p=>{
-   position={
-    lat:p.coords.latitude,
-    lon:p.coords.longitude
-   };
-   alert("Position trouvée ! Bienvenue sur OUT-FUN.");
-  },
-  ()=>alert("Autorise la localisation dans Safari.")
- );
+ navigator.geolocation.getCurrentPosition(p=>{
+  position={lat:p.coords.latitude,lon:p.coords.longitude};
+  status.textContent="📍 Position trouvée !";
+ },()=>{
+  status.textContent="Autorise la localisation dans les réglages de Safari.";
+ },{enableHighAccuracy:true,timeout:15000});
 }
 
-function chercher(categorie){
- let url="https://www.google.com/maps/search/?api=1&query="
- +encodeURIComponent(categorie)
- +"&query_place_id=";
- if(position){
-  url="https://www.google.com/maps/search/?api=1&query="
-  +encodeURIComponent(categorie)
-  +"&center="+position.lat+","+position.lon;
+async function chercher(categorie){
+ if(!position){
+  localiser();
+  document.getElementById("status").textContent="Autorise la localisation puis sélectionne à nouveau une catégorie.";
+  return;
  }
- window.open(url,"_blank");
+
+ const status=document.getElementById("status");
+ const results=document.getElementById("results");
+ results.innerHTML="";
+ status.textContent="Recherche des établissements autour de toi...";
+
+ const tags=recherches[categorie]||[];
+ if(!tags.length)return;
+
+ const expressions=tags.map(([k,v])=>`
+  node(around:15000,${position.lat},${position.lon})["${k}"="${v}"];
+  way(around:15000,${position.lat},${position.lon})["${k}"="${v}"];
+  relation(around:15000,${position.lat},${position.lon})["${k}"="${v}"];
+ `).join("");
+
+ const query=`[out:json][timeout:25];(${expressions});out center tags;`;
+
+ try{
+  const response=await fetch("https://overpass-api.de/api/interpreter",{
+   method:"POST",
+   body:query
+  });
+  if(!response.ok)throw new Error("Recherche indisponible");
+  const data=await response.json();
+
+  const lieux=data.elements.map(e=>{
+   const lat=e.lat??e.center?.lat;
+   const lon=e.lon??e.center?.lon;
+   if(!lat||!lon)return null;
+   const t=e.tags||{};
+   const distance=calculDistance(position.lat,position.lon,lat,lon);
+   return {
+    name:t.name||"Établissement sans nom",
+    lat,lon,distance,
+    address:[t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]].filter(Boolean).join(" "),
+    phone:t.phone||t["contact:phone"]||""
+   };
+  }).filter(Boolean).sort((a,b)=>a.distance-b.distance);
+
+  if(!lieux.length){
+   status.textContent="Aucun établissement trouvé dans un rayon de 15 km.";
+   return;
+  }
+
+  status.textContent=lieux.length+" établissement(s) trouvé(s) dans un rayon de 15 km.";
+
+  lieux.forEach(lieu=>{
+   const div=document.createElement("div");
+   div.className="place";
+   const titre=document.createElement("h3");
+   titre.textContent=lieu.name;
+   const infos=document.createElement("p");
+   infos.textContent=(lieu.address||"Adresse non renseignée")+" • "+lieu.distance.toFixed(1)+" km";
+   const choisir=document.createElement("button");
+   choisir.textContent="CHOISIR";
+   choisir.onclick=()=>ouvrirModal(lieu);
+   div.append(titre,infos,choisir);
+   results.appendChild(div);
+  });
+ }catch(e){
+  status.textContent="La recherche est momentanément indisponible. Réessaie dans quelques instants.";
+ }
+}
+
+function calculDistance(lat1,lon1,lat2,lon2){
+ const R=6371;
+ const rad=n=>n*Math.PI/180;
+ const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function ouvrirModal(lieu){
+ destination=lieu;
+ document.getElementById("placeName").textContent=lieu.name;
+ document.getElementById("placeAddress").textContent=lieu.address||"Adresse non renseignée";
+ document.getElementById("modal").style.display="flex";
+
+ document.getElementById("wazeBtn").onclick=()=>{
+  window.open("https://waze.com/ul?ll="+lieu.lat+","+lieu.lon+"&navigate=yes","_blank");
+ };
+
+ const call=document.getElementById("callBtn");
+ if(lieu.phone){
+  call.style.display="block";
+  call.onclick=()=>window.location.href="tel:"+lieu.phone.replace(/[^\d+]/g,"");
+ }else{
+  call.style.display="none";
+ }
+}
+
+function fermerModal(){
+ document.getElementById("modal").style.display="none";
 }
 </script>
-
 </body>
 </html>
+
 
 
