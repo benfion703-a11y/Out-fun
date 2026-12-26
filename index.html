@@ -6,213 +6,650 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>OUT-FUN ♛</title>
+
 <style>
-:root{--gold:#d7b56d;--dark:#080808;--panel:#151515}
+:root{
+ --gold:#d7b56d;
+ --dark:#080808;
+ --panel:#151515;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--dark);color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:30px 12px 24px;background:linear-gradient(140deg,#211a0d,#080808);border-bottom:1px solid #806538}
-.logo{font-size:36px;font-weight:bold;letter-spacing:5px;color:var(--gold)}
-.subtitle{font-size:11px;letter-spacing:3px;color:#c7b58d;margin-top:8px}
-main{max-width:950px;margin:auto;padding:17px}
-h2{font-size:19px;color:var(--gold)}
-.panel{background:var(--panel);border:1px solid #453820;border-radius:14px;padding:16px;margin:15px 0}
-.controls{display:flex;flex-wrap:wrap;gap:9px}
+body{
+ margin:0;
+ background:var(--dark);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:30px 12px 24px;
+ background:linear-gradient(140deg,#211a0d,#080808);
+ border-bottom:1px solid #806538;
+}
+.logo{
+ font-size:36px;
+ font-weight:bold;
+ letter-spacing:5px;
+ color:var(--gold);
+}
+.subtitle{
+ font-size:11px;
+ letter-spacing:3px;
+ color:#c7b58d;
+ margin-top:8px;
+}
+main{
+ max-width:950px;
+ margin:auto;
+ padding:17px;
+}
+h2{
+ font-size:19px;
+ color:var(--gold);
+}
+.panel{
+ background:var(--panel);
+ border:1px solid #453820;
+ border-radius:14px;
+ padding:16px;
+ margin:15px 0;
+}
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
 button,input,select{font:inherit}
-button{border:1px solid #9a7941;background:#17140e;color:var(--gold);padding:11px 13px;border-radius:9px;cursor:pointer}
-.primary{background:linear-gradient(120deg,#d9bb78,#99713b);color:#090909;font-weight:bold}
-select,input{background:#090909;color:white;border:1px solid #66502d;border-radius:9px;padding:12px}
+button{
+ border:1px solid #9a7941;
+ background:#17140e;
+ color:var(--gold);
+ padding:11px 13px;
+ border-radius:9px;
+ cursor:pointer;
+}
+.primary{
+ background:linear-gradient(120deg,#d9bb78,#99713b);
+ color:#090909;
+ font-weight:bold;
+}
+select,input{
+ background:#090909;
+ color:white;
+ border:1px solid #66502d;
+ border-radius:9px;
+ padding:12px;
+}
 select{flex:1}
-#status{font-size:13px;color:#c5b68f;margin-top:12px;line-height:1.5}
-.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cat{position:relative;min-height:145px;padding:0;overflow:hidden;border:1px solid #a8894e;border-radius:14px;background-color:#17130d;background-size:cover;background-position:center;display:flex;justify-content:flex-end;align-items:center;flex-direction:column;gap:0;color:#f2d18a;font-size:14px;font-weight:bold;text-shadow:0 2px 5px #000}
-.cat:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.92))}
-.cat span{position:relative;z-index:1;padding:5px}
+#status{
+ font-size:13px;
+ color:#c5b68f;
+ margin-top:12px;
+ line-height:1.5;
+}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.cat{
+ position:relative;
+ min-height:145px;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #a8894e;
+ border-radius:14px;
+ background-color:#17130d;
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ justify-content:flex-end;
+ align-items:center;
+ flex-direction:column;
+ gap:0;
+ color:#f2d18a;
+ font-size:14px;
+ font-weight:bold;
+ text-shadow:0 2px 5px #000;
+}
+.cat:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 10%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.92));
+}
+.cat span{
+ position:relative;
+ z-index:1;
+ padding:5px;
+}
 .cat span:first-child{font-size:25px}
-.cat.active{border:2px solid #f0cf80;box-shadow:0 0 15px #d7b56d66}
-@media(min-width:650px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{min-height:175px}}
-.place{background:#151515;border:1px solid #514127;border-radius:14px;padding:15px;margin:13px 0}
-.place h3{margin:0 0 8px;color:var(--gold);font-size:17px}
-.info{font-size:13px;color:#ccc;line-height:1.8;overflow-wrap:anywhere}
-.tags{font-size:11px;color:#c6a86b;margin:8px 0}
-.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.actions a{display:inline-block;text-decoration:none;border:1px solid #8a6c39;color:#e3c47e;padding:9px 10px;border-radius:8px;font-size:12px}
-.actions a.reserve{background:#d6b66e;color:#111;font-weight:bold}
-.empty{text-align:center;color:#aaa;padding:25px}
-footer{text-align:center;color:#777;font-size:11px;padding:25px}
+.cat.active{
+ border:2px solid #f0cf80;
+ box-shadow:0 0 15px #d7b56d66;
+}
+@media(min-width:650px){
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cat{min-height:175px}
+}
+.place{
+ background:#151515;
+ border:1px solid #514127;
+ border-radius:14px;
+ padding:15px;
+ margin:13px 0;
+}
+.place h3{
+ margin:0 0 8px;
+ color:var(--gold);
+ font-size:17px;
+}
+.info{
+ font-size:13px;
+ color:#ccc;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+.tags{
+ font-size:11px;
+ color:#c6a86b;
+ margin:8px 0;
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:12px;
+}
+.actions a,
+.actions .unavailable{
+ display:inline-block;
+ text-decoration:none;
+ border:1px solid #8a6c39;
+ color:#e3c47e;
+ padding:9px 10px;
+ border-radius:8px;
+ font-size:12px;
+}
+.actions a.reserve{
+ background:#d6b66e;
+ color:#111;
+ font-weight:bold;
+}
+.actions .unavailable{
+ color:#888;
+ border-color:#444;
+}
+.empty{
+ text-align:center;
+ color:#aaa;
+ padding:25px;
+}
+footer{
+ text-align:center;
+ color:#777;
+ font-size:11px;
+ padding:25px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">♛ OUT-FUN</div>
-<div class="subtitle">VOTRE UNIVERS DE SORTIES</div>
+ <div class="logo">♛ OUT-FUN</div>
+ <div class="subtitle">VOTRE UNIVERS DE SORTIES</div>
 </header>
 
 <main>
+
 <section class="panel">
-<h2>♛ TROUVER UNE SORTIE</h2>
-<div class="controls">
-<button class="primary" onclick="locate()">📍 AUTOUR DE MOI</button>
-<select id="radius" aria-label="Rayon de recherche">
-<option value="5">Rayon 5 km</option>
-<option value="10" selected>Rayon 10 km</option>
-<option value="15">Rayon 15 km</option>
-<option value="20">Rayon 20 km</option>
-<option value="30">Rayon 30 km</option>
-</select>
-</div>
-<div id="status">Choisis une catégorie puis appuie sur AUTOUR DE MOI.</div>
+ <h2>♛ TROUVER UNE SORTIE</h2>
+ <div class="controls">
+  <button class="primary" onclick="locate()">📍 AUTOUR DE MOI</button>
+  <select id="radius" aria-label="Rayon de recherche">
+   <option value="5">Rayon 5 km</option>
+   <option value="10" selected>Rayon 10 km</option>
+   <option value="15">Rayon 15 km</option>
+   <option value="20">Rayon 20 km</option>
+   <option value="30">Rayon 30 km</option>
+  </select>
+ </div>
+ <div id="status">Choisis une catégorie puis appuie sur AUTOUR DE MOI.</div>
 </section>
 
 <h2>✦ LES CATÉGORIES</h2>
+
 <section class="categories" id="categories">
-<button class="cat" data-cat="restaurant" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700')"><span>🍽️</span><span>RESTAURANTS</span></button>
-<button class="cat" data-cat="cinema" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700')"><span>🎬</span><span>CINÉMAS</span></button>
-<button class="cat" data-cat="bowling" style="background-image:url('https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=700')"><span>🎳</span><span>BOWLING</span></button>
-<button class="cat" data-cat="loisir" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700')"><span>🎮</span><span>JEUX & LOISIRS</span></button>
-<button class="cat" data-cat="karting" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700')"><span>🏎️</span><span>KARTING</span></button>
-<button class="cat" data-cat="parc" style="background-image:url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=700')"><span>🌳</span><span>PARCS & ACTIVITÉS</span></button>
-<button class="cat" data-cat="escape" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700')"><span>🔐</span><span>ESCAPE GAME</span></button>
-<button class="cat" data-cat="theatre" style="background-image:url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=700')"><span>🎭</span><span>THÉÂTRES</span></button>
-<button class="cat" data-cat="concert" style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700')"><span>🎤</span><span>SALLES DE CONCERT</span></button>
+
+ <button class="cat" data-cat="restaurant"
+ style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700')">
+  <span>🍽️</span><span>RESTAURANTS</span>
+ </button>
+
+ <button class="cat" data-cat="cinema"
+ style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700')">
+  <span>🎬</span><span>CINÉMAS</span>
+ </button>
+
+ <button class="cat" data-cat="bowling"
+ style="background-image:url('https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=700')">
+  <span>🎳</span><span>BOWLING</span>
+ </button>
+
+ <button class="cat" data-cat="loisir"
+ style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700')">
+  <span>🎮</span><span>JEUX & LOISIRS</span>
+ </button>
+
+ <button class="cat" data-cat="karting"
+ style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700')">
+  <span>🏎️</span><span>KARTING</span>
+ </button>
+
+ <button class="cat" data-cat="parc"
+ style="background-image:url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=700')">
+  <span>🌳</span><span>PARCS & ACTIVITÉS</span>
+ </button>
+
+ <button class="cat" data-cat="escape"
+ style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700')">
+  <span>🔐</span><span>ESCAPE GAME</span>
+ </button>
+
+ <button class="cat" data-cat="theatre"
+ style="background-image:url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=700')">
+  <span>🎭</span><span>THÉÂTRES</span>
+ </button>
+
+ <button class="cat" data-cat="concert"
+ style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700')">
+  <span>🎤</span><span>SALLES DE CONCERT</span>
+ </button>
+
 </section>
 
 <section class="panel">
-<h2>⌕ FILTRER LES ÉTABLISSEMENTS</h2>
-<div class="controls">
-<input id="filter" placeholder="Nom d'un établissement..." oninput="displayPlaces()" style="flex:1;width:100%">
-<button onclick="displayPlaces()">RECHERCHER</button>
-</div>
+ <h2>⌕ FILTRER LES ÉTABLISSEMENTS</h2>
+ <div class="controls">
+  <input id="filter"
+   placeholder="Nom d'un établissement..."
+   oninput="displayPlaces()"
+   style="flex:1;width:100%">
+  <button onclick="displayPlaces()">RECHERCHER</button>
+ </div>
 </section>
 
 <h2>✦ LES ÉTABLISSEMENTS À PROXIMITÉ</h2>
-<div id="results"><div class="empty">Les établissements apparaîtront ici.</div></div>
+<div id="results">
+ <div class="empty">Les établissements apparaîtront ici.</div>
+</div>
+
 </main>
 
 <footer>OUT-FUN ♛ — SORTIR AUTREMENT</footer>
 
 <script>
 const categories={
-restaurant:{label:"Restaurant",emoji:"🍽️",query:'["amenity"~"restaurant|fast_food|cafe|bar|pub|food_court"]'},
-cinema:{label:"Cinéma",emoji:"🎬",query:'["amenity"="cinema"]'},
-bowling:{label:"Bowling",emoji:"🎳",query:'["leisure"="bowling_alley"]'},
-loisir:{label:"Jeux & loisirs",emoji:"🎮",query:'["leisure"~"amusement_arcade|adult_gaming_centre"]'},
-karting:{label:"Karting",emoji:"🏎️",query:'["sport"="karting"]'},
-parc:{label:"Parcs & activités",emoji:"🌳",query:'["leisure"~"park|water_park|miniature_golf"]'},
-escape:{label:"Escape game",emoji:"🔐",query:'["leisure"="escape_game"]'},
-theatre:{label:"Théâtre",emoji:"🎭",query:'["amenity"="theatre"]'},
-concert:{label:"Salle de concert",emoji:"🎤",query:'["amenity"~"music_venue|events_venue"]'}
+ restaurant:{
+  label:"Restaurant",
+  emoji:"🍽️",
+  query:'["amenity"~"restaurant|fast_food|cafe|bar|pub|food_court"]'
+ },
+ cinema:{
+  label:"Cinéma",
+  emoji:"🎬",
+  query:'["amenity"="cinema"]'
+ },
+ bowling:{
+  label:"Bowling",
+  emoji:"🎳",
+  query:'["leisure"="bowling_alley"]'
+ },
+ loisir:{
+  label:"Jeux & loisirs",
+  emoji:"🎮",
+  query:'["leisure"~"amusement_arcade|adult_gaming_centre"]'
+ },
+ karting:{
+  label:"Karting",
+  emoji:"🏎️",
+  query:'["sport"="karting"]'
+ },
+ parc:{
+  label:"Parcs & activités",
+  emoji:"🌳",
+  query:'["leisure"~"park|water_park|miniature_golf"]'
+ },
+ escape:{
+  label:"Escape game",
+  emoji:"🔐",
+  query:'["leisure"="escape_game"]'
+ },
+ theatre:{
+  label:"Théâtre",
+  emoji:"🎭",
+  query:'["amenity"="theatre"]'
+ },
+ concert:{
+  label:"Salle de concert",
+  emoji:"🎤",
+  query:'["amenity"~"music_venue|events_venue"]'
+ }
 };
 
-let selected="restaurant",places=[],position=null;
+let selected="restaurant";
+let places=[];
+let position=null;
 
 document.querySelectorAll(".cat").forEach(btn=>{
-btn.addEventListener("click",()=>{
-selected=btn.dataset.cat;
-document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b===btn));
-if(position)searchPlaces();
-else status("Catégorie choisie : "+categories[selected].label+". Appuie sur AUTOUR DE MOI.");
+ btn.addEventListener("click",()=>{
+  selected=btn.dataset.cat;
+
+  document.querySelectorAll(".cat").forEach(b=>{
+   b.classList.toggle("active",b===btn);
+  });
+
+  if(position){
+   searchPlaces();
+  }else{
+   status("Catégorie choisie : "+categories[selected].label+
+   ". Appuie sur AUTOUR DE MOI.");
+  }
+ });
 });
-});
+
 document.querySelector('[data-cat="restaurant"]').classList.add("active");
 
-function status(t){document.getElementById("status").textContent=t}
+function status(t){
+ document.getElementById("status").textContent=t;
+}
 
 function locate(){
-if(!navigator.geolocation){status("La géolocalisation n'est pas disponible.");return}
-status("Localisation en cours… Autorise Safari à accéder à ta position.");
-navigator.geolocation.getCurrentPosition(p=>{
-position={lat:p.coords.latitude,lon:p.coords.longitude};
-searchPlaces();
-},()=>status("Position impossible à obtenir. Autorise la localisation dans Safari et réessaie."),{enableHighAccuracy:true,timeout:20000});
+ if(!navigator.geolocation){
+  status("La géolocalisation n'est pas disponible.");
+  return;
+ }
+
+ status("Localisation en cours… Autorise Safari à accéder à ta position.");
+
+ navigator.geolocation.getCurrentPosition(p=>{
+  position={
+   lat:p.coords.latitude,
+   lon:p.coords.longitude
+  };
+  searchPlaces();
+ },()=>{
+  status("Position impossible à obtenir. Autorise la localisation dans Safari et réessaie.");
+ },{
+  enableHighAccuracy:true,
+  timeout:20000
+ });
 }
 
 async function searchPlaces(){
-const r=Number(document.getElementById("radius").value)*1000;
-const c=categories[selected];
-status("Recherche des établissements : "+c.label+"…");
-document.getElementById("results").innerHTML='<div class="empty">Recherche en cours…</div>';
-const around=`(node${c.query}(around:${r},${position.lat},${position.lon});way${c.query}(around:${r},${position.lat},${position.lon});relation${c.query}(around:${r},${position.lat},${position.lon}););out center tags;`;
-const query='[out:json][timeout:25];'+around;
-const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
-let data=null;
-for(const endpoint of endpoints){
-try{
-const response=await fetch(endpoint,{method:"POST",body:"data="+encodeURIComponent(query)});
-if(!response.ok)continue;
-data=await response.json();break;
-}catch(e){}
-}
-if(!data){status("Service de recherche indisponible. Réessaie dans un instant.");return}
-places=data.elements.map(el=>{
-const t=el.tags||{},lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;
-if(!lat||!lon)return null;
-return{id:el.id,name:t.name||t.brand||"Établissement sans nom",lat,lon,distance:dist(position.lat,position.lon,lat,lon),tags:t};
-}).filter(x=>x&&x.distance<=r).sort((a,b)=>a.distance-b.distance);
-status(places.length+" établissement(s) trouvé(s) dans un rayon de "+r/1000+" km.");
-displayPlaces();
+ const r=Number(document.getElementById("radius").value)*1000;
+ const c=categories[selected];
+
+ status("Recherche des établissements : "+c.label+"…");
+
+ document.getElementById("results").innerHTML=
+ '<div class="empty">Recherche en cours…</div>';
+
+ const around=`(node${c.query}(around:${r},${position.lat},${position.lon});way${c.query}(around:${r},${position.lat},${position.lon});relation${c.query}(around:${r},${position.lat},${position.lon}););out center tags;`;
+
+ const query='[out:json][timeout:25];'+around;
+
+ const endpoints=[
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter"
+ ];
+
+ let data=null;
+
+ for(const endpoint of endpoints){
+  try{
+   const response=await fetch(endpoint,{
+    method:"POST",
+    body:"data="+encodeURIComponent(query)
+   });
+
+   if(!response.ok)continue;
+
+   data=await response.json();
+   break;
+  }catch(e){}
+ }
+
+ if(!data){
+  status("Service de recherche indisponible. Réessaie dans un instant.");
+  return;
+ }
+
+ places=data.elements.map(el=>{
+  const t=el.tags||{};
+  const lat=el.lat??el.center?.lat;
+  const lon=el.lon??el.center?.lon;
+
+  if(lat==null||lon==null)return null;
+
+  return{
+   id:el.id,
+   name:t.name||t.brand||"Établissement sans nom",
+   lat,
+   lon,
+   distance:dist(position.lat,position.lon,lat,lon),
+   tags:t
+  };
+ }).filter(x=>x&&x.distance<=r)
+ .sort((a,b)=>a.distance-b.distance);
+
+ status(places.length+" établissement(s) trouvé(s) dans un rayon de "+r/1000+" km.");
+
+ displayPlaces();
 }
 
 function dist(a,b,c,d){
-const rad=x=>x*Math.PI/180;
-const x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;
-return 6371000*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+ const rad=x=>x*Math.PI/180;
+ const x=Math.sin(rad(c-a)/2)**2+
+ Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;
+
+ return 6371000*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
 }
+
 function safe(s){
-return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
+
 function address(t){
-return [t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]].filter(Boolean).join(" ")||"Adresse non renseignée";
+ return[
+  t["addr:housenumber"],
+  t["addr:street"],
+  t["addr:postcode"],
+  t["addr:city"]
+ ].filter(Boolean).join(" ")||"Adresse non renseignée";
 }
-function official(t){return t.website||t["contact:website"]||t.url||""}
-function phone(t){return t.phone||t["contact:phone"]||""}
-function searchLink(text){return "https://www.google.com/search?q="+encodeURIComponent(text)}
+
+/* Liens Internet officiels */
+
+function cleanUrl(value){
+ if(!value)return "";
+
+ let url=String(value).trim();
+
+ if(!url)return "";
+
+ if(!/^https?:\/\//i.test(url)){
+  url="https://"+url;
+ }
+
+ try{
+  const parsed=new URL(url);
+
+  if(parsed.protocol!=="http:"&&parsed.protocol!=="https:"){
+   return "";
+  }
+
+  return parsed.href;
+ }catch(e){
+  return "";
+ }
+}
+
+function official(t){
+ return cleanUrl(
+  t.website||
+  t["contact:website"]||
+  t.url||
+  ""
+ );
+}
+
+/* Page spécifique de programme si elle est renseignée */
+
+function programme(p){
+ const t=p.tags||{};
+
+ const direct=cleanUrl(
+  t["website:program"]||
+  t["url:program"]||
+  t["program:website"]||
+  t["contact:program"]||
+  ""
+ );
+
+ return direct||official(t);
+}
+
+function phone(t){
+ return t.phone||t["contact:phone"]||"";
+}
+
+function searchLink(text){
+ return "https://www.google.com/search?q="+encodeURIComponent(text);
+}
+
+/* Réservation */
 
 function reservation(p){
-const t=p.tags;
-return t["contact:booking"]||t.booking||t.reservation||t["reservation:website"]||searchLink("réserver "+p.name+" "+address(t));
-}
-function programme(p){
-let q="";
-if(selected==="cinema")q="films à l'affiche séances horaires billetterie";
-if(selected==="theatre")q="programmation spectacles dates billetterie";
-if(selected==="concert")q="concerts à venir programmation billetterie";
-return searchLink(p.name+" "+address(p.tags)+" "+q+" site officiel");
+ const t=p.tags||{};
+
+ const direct=cleanUrl(
+  t["contact:booking"]||
+  t["reservation:website"]||
+  t.booking||
+  t.reservation||
+  ""
+ );
+
+ return direct||searchLink(
+  "réserver "+p.name+" "+address(t)
+ );
 }
 
 function displayPlaces(){
-const target=document.getElementById("results");
-const f=document.getElementById("filter").value.toLowerCase();
-const filtered=places.filter(p=>p.name.toLowerCase().includes(f));
-if(!filtered.length){
-target.innerHTML='<div class="empty">Aucun établissement trouvé avec ce filtre. Essaie une autre catégorie ou un rayon plus large.</div>';
-return;
+ const target=document.getElementById("results");
+ const f=document.getElementById("filter").value.toLowerCase();
+
+ const filtered=places.filter(p=>
+  p.name.toLowerCase().includes(f)
+ );
+
+ if(!filtered.length){
+  target.innerHTML=
+  '<div class="empty">Aucun établissement trouvé avec ce filtre. Essaie une autre catégorie ou un rayon plus large.</div>';
+  return;
+ }
+
+ target.innerHTML=filtered.map(p=>{
+  const t=p.tags;
+  const site=official(t);
+  const tel=phone(t);
+  const addr=address(t);
+
+  const map="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;
+  const waze="https://waze.com/ul?ll="+p.lat+","+p.lon+"&navigate=yes";
+
+  const book=reservation(p);
+
+  const programCategory=["cinema","theatre","concert"].includes(selected);
+  const programUrl=programCategory?programme(p):"";
+
+  const bookingKnown=!!(
+   t["contact:booking"]||
+   t["reservation:website"]||
+   t.booking||
+   t.reservation
+  );
+
+  let links="";
+
+  if(site){
+   links+=`<a href="${safe(site)}" target="_blank" rel="noopener">🌐 Site officiel</a>`;
+  }else{
+   links+='<span class="unavailable">Site officiel non renseigné</span>';
+  }
+
+  if(tel){
+   links+=`<a href="tel:${safe(tel)}">☎️ Appeler</a>`;
+  }
+
+  links+=`<a class="reserve" href="${safe(book)}" target="_blank" rel="noopener">${bookingKnown?"✦ RÉSERVER":"✦ CHERCHER UNE RÉSERVATION"}</a>`;
+
+  if(programCategory){
+   const label=
+    selected==="cinema"?"🎬 FILMS & SÉANCES":
+    selected==="theatre"?"🎭 PROGRAMME":
+    "🎤 CONCERTS À VENIR";
+
+   if(programUrl){
+    links+=`<a href="${safe(programUrl)}" target="_blank" rel="noopener">${label}</a>`;
+   }else{
+    links+='<span class="unavailable">Programme : lien direct indisponible</span>';
+   }
+  }
+
+  links+=`<a href="${map}" target="_blank" rel="noopener">📍 Google Maps</a>`;
+  links+=`<a href="${waze}" target="_blank" rel="noopener">🚗 Waze</a>`;
+
+  links+=`<a href="${searchLink(p.name+" "+addr+" avis photos")}" target="_blank" rel="noopener">⭐ Avis & photos</a>`;
+
+  return `<article class="place">
+   <h3>${categories[selected].emoji} ${safe(p.name)}</h3>
+
+   <div class="tags">
+    ${categories[selected].label} ·
+    ${p.distance<1000?
+     Math.round(p.distance)+" m":
+     (p.distance/1000).toFixed(1)+" km"}
+   </div>
+
+   <div class="info">
+    📍 ${safe(addr)}<br>
+    ${tel?"☎️ "+safe(tel)+"<br>":""}
+    ${t.opening_hours?"🕒 "+safe(t.opening_hours)+"<br>":""}
+    ${site?"🌐 "+safe(site):"Site internet non renseigné"}
+   </div>
+
+   <div class="actions">${links}</div>
+  </article>`;
+ }).join("");
 }
-target.innerHTML=filtered.map(p=>{
-const t=p.tags,site=official(t),tel=phone(t),addr=address(t);
-const map="https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;
-const waze="https://waze.com/ul?ll="+p.lat+","+p.lon+"&navigate=yes";
-const book=reservation(p),program=["cinema","theatre","concert"].includes(selected);
-const bookingKnown=!!(t["contact:booking"]||t.booking||t.reservation||t["reservation:website"]);
-let links="";
-if(site)links+=`<a href="${safe(site)}" target="_blank" rel="noopener">🌐 Site officiel</a>`;
-else links+=`<a href="${searchLink(p.name+" "+addr+" site officiel")}" target="_blank">🌐 Chercher le site</a>`;
-if(tel)links+=`<a href="tel:${safe(tel)}">☎️ Appeler</a>`;
-links+=`<a class="reserve" href="${safe(book)}" target="_blank" rel="noopener">${bookingKnown?"✦ RÉSERVER":"✦ CHERCHER UNE RÉSERVATION"}</a>`;
-if(program)links+=`<a href="${safe(programme(p))}" target="_blank" rel="noopener">${categories[selected].emoji} ${selected==="cinema"?"FILMS & SÉANCES":selected==="theatre"?"PROGRAMME":"CONCERTS À VENIR"}</a>`;
-links+=`<a href="${map}" target="_blank" rel="noopener">📍 Google Maps</a><a href="${waze}" target="_blank" rel="noopener">🚗 Waze</a>`;
-links+=`<a href="${searchLink(p.name+" "+addr+" avis photos")}" target="_blank">⭐ Avis & photos</a>`;
-return `<article class="place">
-<h3>${categories[selected].emoji} ${safe(p.name)}</h3>
-<div class="tags">${categories[selected].label} · ${p.distance<1000?Math.round(p.distance)+" m":(p.distance/1000).toFixed(1)+" km"}</div>
-<div class="info">📍 ${safe(addr)}<br>${tel?"☎️ "+safe(tel)+"<br>":""}${t.opening_hours?"🕒 "+safe(t.opening_hours)+"<br>":""}${site?"🌐 "+safe(site):"Site internet non renseigné"}</div>
-<div class="actions">${links}</div>
-</article>`;
-}).join("");
-}
-document.getElementById("radius").addEventListener("change",()=>{if(position)searchPlaces()});
+
+document.getElementById("radius").addEventListener("change",()=>{
+ if(position)searchPlaces();
+});
 </script>
+
 </body>
 </html>
+
 
 
 
