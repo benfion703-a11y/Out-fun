@@ -24,9 +24,7 @@ header{text-align:center;padding:22px 12px 12px}
 .subtitle{color:#eee;font-size:11px;letter-spacing:4px;margin-top:7px}
 .hero{max-width:950px;margin:8px auto 18px;padding:0 12px}
 .hero-image{
- height:230px;
- border:1px solid var(--gold);
- border-radius:18px;
+ height:230px;border:1px solid var(--gold);border-radius:18px;
  background:
  linear-gradient(0deg,rgba(0,0,0,.08),rgba(0,0,0,.03)),
  url('https://i.postimg.cc/KvhH46QC/AC4E8228-E80D-4F48-AD78-2E816F61DF51.png')
@@ -36,179 +34,88 @@ header{text-align:center;padding:22px 12px 12px}
 }
 .container{max-width:950px;margin:auto;padding:12px}
 .panel{
- background:rgba(8,8,8,.88);
- border:1px solid rgba(216,182,109,.55);
+ background:rgba(8,8,8,.88);border:1px solid rgba(216,182,109,.55);
  border-radius:17px;padding:17px;margin-bottom:15px;
- box-shadow:0 8px 30px #0009;
- backdrop-filter:blur(5px);
+ box-shadow:0 8px 30px #0009;backdrop-filter:blur(5px);
 }
 h2{font-size:15px;letter-spacing:2px;color:var(--gold);margin:0 0 13px}
 button,select,input{font:inherit}
 .gold-btn{
  background:linear-gradient(135deg,#f0d99b,#b58a3d);
- color:#111;border:0;border-radius:10px;
- padding:13px 17px;font-weight:bold;cursor:pointer;
+ color:#111;border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer;
 }
 .gold-btn:active,.category:active{transform:scale(.97)}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .controls input,.controls select,.search{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #a98542;background:#111;color:white;
+ width:100%;padding:13px;border-radius:9px;border:1px solid #a98542;background:#111;color:white;
 }
 .search{margin-top:10px}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-
-/* CATÉGORIES AVEC PHOTOS VISIBLES */
 .category{
- min-height:125px;
- border:1px solid #b18b4d;
- border-radius:13px;
- color:white;
- padding:10px 5px;
- text-align:center;
- cursor:pointer;
- position:relative;
- overflow:hidden;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- align-items:center;
- background-color:#252016;
- background-size:cover;
- background-position:center;
- background-repeat:no-repeat;
- isolation:isolate;
- box-shadow:inset 0 0 25px #0008;
+ min-height:125px;border:1px solid #b18b4d;border-radius:13px;color:white;
+ padding:10px 5px;text-align:center;cursor:pointer;position:relative;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+ background-color:#252016;background-size:cover;background-position:center;
+ background-repeat:no-repeat;isolation:isolate;box-shadow:inset 0 0 25px #0008;
 }
 .category::before{
- content:"";
- position:absolute;
- inset:0;
- z-index:0;
- background:linear-gradient(
-  0deg,
-  rgba(0,0,0,.88) 0%,
-  rgba(0,0,0,.25) 65%,
-  rgba(0,0,0,.08) 100%
- );
+ content:"";position:absolute;inset:0;z-index:0;
+ background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.25) 65%,rgba(0,0,0,.08));
  pointer-events:none;
 }
-.category strong,.category .emoji,.cinema-popcorn{
- position:relative;
- z-index:2;
-}
-.category strong{
- font-size:10px;
- letter-spacing:1px;
- text-shadow:0 2px 5px #000;
- padding:8px 2px 3px;
-}
-.category .emoji{
- font-size:27px;
- margin-bottom:3px;
- filter:drop-shadow(0 2px 4px #000);
-}
-.category.active{
- border:2px solid #f0d99b;
- box-shadow:0 0 16px #d8b66d88,inset 0 0 25px #0008;
-}
-.category.active::before{
- background:linear-gradient(0deg,rgba(130,91,28,.65),rgba(0,0,0,.08));
-}
+.category strong,.category .emoji,.cinema-popcorn{position:relative;z-index:2}
+.category strong{font-size:10px;letter-spacing:1px;text-shadow:0 2px 5px #000;padding:8px 2px 3px}
+.category .emoji{font-size:27px;margin-bottom:3px;filter:drop-shadow(0 2px 4px #000)}
+.category.active{border:2px solid #f0d99b;box-shadow:0 0 16px #d8b66d88,inset 0 0 25px #0008}
+.category.active::before{background:linear-gradient(0deg,rgba(130,91,28,.65),rgba(0,0,0,.08))}
 
-/* PHOTOS DES 10 CATÉGORIES */
-.category[data-cat="restaurant"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700');
-}
-.category[data-cat="cinema"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700');
-}
-.category[data-cat="bowling"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=700');
-}
-.category[data-cat="loisirs"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700');
-}
-.category[data-cat="multi"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1511882150382-421056c89033?w=700');
-}
-.category[data-cat="karting"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700');
-}
-.category[data-cat="parcs"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700');
-}
-.category[data-cat="escape"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700');
-}
-.category[data-cat="theatre"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=700');
-}
-.category[data-cat="concert"]{
- background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700');
-}
+.category[data-cat="restaurant"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700')}
+.category[data-cat="cinema"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700')}
+.category[data-cat="bowling"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=700')}
+.category[data-cat="loisirs"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700')}
+.category[data-cat="multi"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1511882150382-421056c89033?w=700')}
+.category[data-cat="karting"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700')}
+.category[data-cat="parcs"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700')}
+.category[data-cat="escape"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700')}
+.category[data-cat="theatre"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=700')}
+.category[data-cat="concert"]{background-image:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700')}
 
-/* POP-CORN ANIMÉ */
-.cinema-popcorn{
- position:absolute;right:7px;top:3px;
- width:65px;height:75px;
- pointer-events:none;
-}
+.cinema-popcorn{position:absolute;right:7px;top:3px;width:65px;height:75px;pointer-events:none}
 .popcorn-bucket{
- position:absolute;bottom:2px;left:19px;
- width:30px;height:34px;
+ position:absolute;bottom:2px;left:19px;width:30px;height:34px;
  background:repeating-linear-gradient(90deg,#c51f26 0 7px,#fff 7px 14px);
  clip-path:polygon(5% 0,95% 0,78% 100%,22% 100%);
- border:2px solid #fff0d0;
- filter:drop-shadow(0 3px 4px #000);
+ border:2px solid #fff0d0;filter:drop-shadow(0 3px 4px #000);
 }
-.popcorn-rim{
- position:absolute;bottom:34px;left:16px;
- width:36px;height:9px;
- background:#fff1cf;border:2px solid #c8a66a;border-radius:50%;
-}
-.popcorn-grain{
- position:absolute;font-size:17px;
- animation:popcornJump 1.6s ease-in-out infinite;
- filter:drop-shadow(0 2px 3px #000);
-}
+.popcorn-rim{position:absolute;bottom:34px;left:16px;width:36px;height:9px;background:#fff1cf;border:2px solid #c8a66a;border-radius:50%}
+.popcorn-grain{position:absolute;font-size:17px;animation:popcornJump 1.6s ease-in-out infinite;filter:drop-shadow(0 2px 3px #000)}
 .popcorn-grain:nth-child(1){left:5px;top:15px}
 .popcorn-grain:nth-child(2){left:27px;top:2px;animation-delay:.4s}
 .popcorn-grain:nth-child(3){left:45px;top:17px;animation-delay:.8s}
 .popcorn-grain:nth-child(4){left:22px;top:28px;animation-delay:1.1s}
-@keyframes popcornJump{
- 0%,100%{transform:translateY(4px) rotate(-8deg)}
- 50%{transform:translateY(-13px) rotate(15deg)}
-}
+@keyframes popcornJump{0%,100%{transform:translateY(4px) rotate(-8deg)}50%{transform:translateY(-13px) rotate(15deg)}}
 
 .status{color:#e5c986;font-size:13px;line-height:1.5;margin-top:12px}
 .results{display:grid;gap:12px}
-.place{
- border:1px solid #9c793e;border-radius:13px;
- padding:14px;background:rgba(0,0,0,.88);
-}
+.place{border:1px solid #9c793e;border-radius:13px;padding:14px;background:rgba(0,0,0,.88)}
 .place h3{margin:0 0 8px;color:#e5c986;font-size:16px}
 .place p{font-size:13px;line-height:1.5;color:#eee;margin:5px 0}
 .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.actions a{
- text-decoration:none;color:#111;background:#d8b66d;
- border-radius:7px;padding:9px 10px;
- font-size:11px;font-weight:bold;
-}
+.actions a{text-decoration:none;color:#111;background:#d8b66d;border-radius:7px;padding:9px 10px;font-size:11px;font-weight:bold}
 .actions a.secondary{background:#242424;color:#e8c879;border:1px solid #a98542}
 .empty{text-align:center;color:#ddd;padding:20px;font-size:13px}
 .small{font-size:11px;color:#bbb;line-height:1.5}
+.permanent{
+ display:inline-block;color:#e5c986;border:1px solid #9c793e;border-radius:6px;
+ padding:4px 7px;font-size:10px;letter-spacing:1px;margin-bottom:8px;
+}
 .hidden{display:none!important}
 .footer{text-align:center;color:#bda36d;font-size:10px;letter-spacing:2px;padding:20px}
 
 @media(max-width:450px){
- .logo{font-size:31px}
- .hero-image{height:190px}
- .categories{gap:7px}
- .category{min-height:105px}
- .category .emoji{font-size:24px}
- .category strong{font-size:9px}
- .cinema-popcorn{transform:scale(.85);transform-origin:top right}
+ .logo{font-size:31px}.hero-image{height:190px}.categories{gap:7px}
+ .category{min-height:105px}.category .emoji{font-size:24px}
+ .category strong{font-size:9px}.cinema-popcorn{transform:scale(.85);transform-origin:top right}
 }
 </style>
 </head>
@@ -224,7 +131,6 @@ button,select,input{font:inherit}
 </section>
 
 <main class="container">
-
 <section class="panel">
  <h2>♛ TROUVER UNE SORTIE</h2>
  <div class="controls">
@@ -244,63 +150,29 @@ button,select,input{font:inherit}
 <section class="panel">
  <h2>LES UNIVERS</h2>
  <div class="categories" id="categories">
-
-  <button class="category" data-cat="restaurant" onclick="chooseCategory('restaurant',this)">
-   <span class="emoji">🍽️</span><strong>RESTAURANTS</strong>
-  </button>
-
+  <button class="category" data-cat="restaurant" onclick="chooseCategory('restaurant',this)"><span class="emoji">🍽️</span><strong>RESTAURANTS</strong></button>
   <button class="category" data-cat="cinema" onclick="chooseCategory('cinema',this)">
    <span class="emoji">🎬</span><strong>CINÉMAS</strong>
    <span class="cinema-popcorn" aria-hidden="true">
-    <span class="popcorn-grain">🍿</span>
-    <span class="popcorn-grain">🍿</span>
-    <span class="popcorn-grain">🍿</span>
-    <span class="popcorn-grain">🍿</span>
-    <span class="popcorn-rim"></span>
-    <span class="popcorn-bucket"></span>
+    <span class="popcorn-grain">🍿</span><span class="popcorn-grain">🍿</span>
+    <span class="popcorn-grain">🍿</span><span class="popcorn-grain">🍿</span>
+    <span class="popcorn-rim"></span><span class="popcorn-bucket"></span>
    </span>
   </button>
-
-  <button class="category" data-cat="bowling" onclick="chooseCategory('bowling',this)">
-   <span class="emoji">🎳</span><strong>BOWLING</strong>
-  </button>
-
-  <button class="category" data-cat="loisirs" onclick="chooseCategory('loisirs',this)">
-   <span class="emoji">🎮</span><strong>JEUX & LOISIRS</strong>
-  </button>
-
-  <button class="category" data-cat="multi" onclick="chooseCategory('multi',this)">
-   <span class="emoji">🎯</span><strong>COMPLEXES MULTI-ACTIVITÉS</strong>
-  </button>
-
-  <button class="category" data-cat="karting" onclick="chooseCategory('karting',this)">
-   <span class="emoji">🏎️</span><strong>KARTING</strong>
-  </button>
-
-  <button class="category" data-cat="parcs" onclick="chooseCategory('parcs',this)">
-   <span class="emoji">🌳</span><strong>PARCS & ACTIVITÉS</strong>
-  </button>
-
-  <button class="category" data-cat="escape" onclick="chooseCategory('escape',this)">
-   <span class="emoji">🔐</span><strong>ESCAPE GAME</strong>
-  </button>
-
-  <button class="category" data-cat="theatre" onclick="chooseCategory('theatre',this)">
-   <span class="emoji">🎭</span><strong>THÉÂTRES</strong>
-  </button>
-
-  <button class="category" data-cat="concert" onclick="chooseCategory('concert',this)">
-   <span class="emoji">🎤</span><strong>SALLES DE CONCERT</strong>
-  </button>
-
+  <button class="category" data-cat="bowling" onclick="chooseCategory('bowling',this)"><span class="emoji">🎳</span><strong>BOWLING</strong></button>
+  <button class="category" data-cat="loisirs" onclick="chooseCategory('loisirs',this)"><span class="emoji">🎮</span><strong>JEUX & LOISIRS</strong></button>
+  <button class="category" data-cat="multi" onclick="chooseCategory('multi',this)"><span class="emoji">🎯</span><strong>COMPLEXES MULTI-ACTIVITÉS</strong></button>
+  <button class="category" data-cat="karting" onclick="chooseCategory('karting',this)"><span class="emoji">🏎️</span><strong>KARTING</strong></button>
+  <button class="category" data-cat="parcs" onclick="chooseCategory('parcs',this)"><span class="emoji">🌳</span><strong>PARCS & ACTIVITÉS</strong></button>
+  <button class="category" data-cat="escape" onclick="chooseCategory('escape',this)"><span class="emoji">🔐</span><strong>ESCAPE GAME</strong></button>
+  <button class="category" data-cat="theatre" onclick="chooseCategory('theatre',this)"><span class="emoji">🎭</span><strong>THÉÂTRES</strong></button>
+  <button class="category" data-cat="concert" onclick="chooseCategory('concert',this)"><span class="emoji">🎤</span><strong>SALLES DE CONCERT</strong></button>
  </div>
 </section>
 
 <section class="panel" id="resultPanel">
  <h2 id="resultTitle">LES ÉTABLISSEMENTS</h2>
- <div class="results" id="results">
-  <div class="empty">Les établissements apparaîtront ici.</div>
- </div>
+ <div class="results" id="results"><div class="empty">Les établissements apparaîtront ici.</div></div>
 </section>
 
 <div class="footer">OUT-FUN ♛ • DÉCOUVREZ • PROFITEZ • EXPLOREZ</div>
@@ -308,57 +180,94 @@ button,select,input{font:inherit}
 
 <script>
 const categories={
- restaurant:{
-  title:"RESTAURANTS",
-  query:['["amenity"~"restaurant|fast_food|cafe|food_court|pub"]']
- },
- cinema:{
-  title:"CINÉMAS",
-  query:['["amenity"="cinema"]']
- },
- bowling:{
-  title:"BOWLING",
-  query:[
-   '["leisure"="bowling_alley"]',
-   '["leisure"="bowling"]',
-   '["sport"~"^(bowling|10pin)$"]',
-   '["amenity"~"^(bowling|bowling_alley)$"]'
-  ]
- },
- loisirs:{
-  title:"JEUX & LOISIRS",
-  query:['["leisure"~"amusement_arcade|escape_game|miniature_golf"]']
- },
- multi:{
-  title:"COMPLEXES MULTI-ACTIVITÉS",
-  query:[
-   '["leisure"~"^(bowling_alley|amusement_arcade|escape_game|trampoline_park|miniature_golf|water_park|theme_park|indoor_play)$"]',
-   '["leisure"="adult_gaming_centre"]',
-   '["leisure"="indoor_play"]',
-   '["leisure"="trampoline_park"]'
-  ]
- },
- karting:{
-  title:"KARTING",
-  query:['["sport"="karting"]']
- },
- parcs:{
-  title:"PARCS & ACTIVITÉS",
-  query:['["leisure"~"park|water_park|playground"]']
- },
- escape:{
-  title:"ESCAPE GAME",
-  query:['["leisure"="escape_game"]']
- },
- theatre:{
-  title:"THÉÂTRES",
-  query:['["amenity"="theatre"]']
- },
- concert:{
-  title:"SALLES DE CONCERT",
-  query:['["amenity"~"music_venue|events_venue"]']
- }
+ restaurant:{title:"RESTAURANTS",query:['["amenity"~"restaurant|fast_food|cafe|food_court|pub"]']},
+ cinema:{title:"CINÉMAS",query:['["amenity"="cinema"]']},
+ bowling:{title:"BOWLING",query:[
+  '["leisure"="bowling_alley"]','["leisure"="bowling"]',
+  '["sport"~"^(bowling|10pin)$"]','["amenity"~"^(bowling|bowling_alley)$"]'
+ ]},
+ loisirs:{title:"JEUX & LOISIRS",query:['["leisure"~"amusement_arcade|escape_game|miniature_golf"]']},
+ multi:{title:"COMPLEXES MULTI-ACTIVITÉS",query:[
+  '["leisure"~"^(bowling_alley|amusement_arcade|escape_game|trampoline_park|miniature_golf|water_park|theme_park|indoor_play)$"]',
+  '["leisure"="adult_gaming_centre"]','["leisure"="indoor_play"]','["leisure"="trampoline_park"]'
+ ]},
+ karting:{title:"KARTING",query:['["sport"="karting"]']},
+ parcs:{title:"PARCS & ACTIVITÉS",query:['["leisure"~"park|water_park|playground"]']},
+ escape:{title:"ESCAPE GAME",query:['["leisure"="escape_game"]']},
+ theatre:{title:"THÉÂTRES",query:['["amenity"="theatre"]']},
+ concert:{title:"SALLES DE CONCERT",query:['["amenity"~"music_venue|events_venue"]']}
 };
+
+/* FICHES PERMANENTES : établissements vérifiés et ajoutés à la main.
+   Elles apparaissent dans les catégories indiquées, même si OpenStreetMap
+   ne les référence pas. Les adresses servent aux itinéraires. */
+
+const manualPlaces=[
+ {
+  id:"manual-b29",name:"B29 Bowling – Laser Game",city:"Saint-Jory",
+  address:"1 rue des Festivités, 31790 Saint-Jory, France",
+  phone:"07 65 29 65 29",website:"https://www.b29toulouse.fr/",
+  booking:"https://www.b29toulouse.fr/contact/",
+  activities:"Bowling • Laser game • Quiz Room • Trampoline • Billard • Jeux d’arcade",
+  categories:["bowling","multi"]
+ },
+ {
+  id:"manual-square",name:"Square Games",city:"Blagnac",
+  address:"2 rue Louis Blériot, 31700 Blagnac, France",
+  phone:"05 61 06 15 85",website:"https://square.games/",
+  booking:"https://square.games/reserver/",
+  activities:"BattleKart • EVA réalité virtuelle • Bomb Squad • EVA Darts • Box consoles",
+  categories:["multi","karting","loisirs"]
+ },
+ {
+  id:"manual-gamesfactory",name:"Games Factory Toulouse",city:"Roques-sur-Garonne",
+  address:"4 rue des Périoles, 31120 Roques-sur-Garonne, France",
+  phone:"05 62 83 71 74",website:"https://toulouse.gamesfactory.fr/",
+  booking:"https://toulouse.gamesfactory.fr/",
+  activities:"Bowling • Laser game • Trampoline • Réalité virtuelle • Parcours Ninja • Clip’n Climb • Karaoké • Quiz Boxing",
+  categories:["bowling","loisirs","multi"]
+ },
+ {
+  id:"manual-bowling-montaudran",name:"Bowling Montaudran",city:"Toulouse",
+  address:"8 impasse Louise Labé, 31400 Toulouse, France",
+  phone:"05 61 20 20 70",website:"",
+  booking:"",
+  activities:"Bowling • Laser game • Jeux et restauration",
+  categories:["bowling","multi"]
+ },
+ {
+  id:"manual-karting-montaudran",name:"Karting Montaudran",city:"Toulouse",
+  address:"164 route de Revel, 31400 Toulouse, France",
+  phone:"05 61 20 20 70",website:"",
+  booking:"",
+  activities:"Karting indoor électrique",
+  categories:["karting","multi"]
+ },
+ {
+  id:"manual-bowling-colomiers",name:"Bowling Stadium",city:"Colomiers",
+  address:"29 chemin du Loudet, 31770 Colomiers, France",
+  phone:"05 34 36 42 50",website:"",
+  booking:"",
+  activities:"Bowling • Billard • Jeux d’arcade • Karaoké • Restauration",
+  categories:["bowling","multi","loisirs"]
+ },
+ {
+  id:"manual-dreamaway",name:"DreamAway VR Toulouse",city:"Toulouse",
+  address:"23 rue d’Astorg, 31000 Toulouse, France",
+  phone:"05 61 57 00 67",website:"",
+  booking:"",
+  activities:"Réalité virtuelle • Expériences immersives en équipe",
+  categories:["loisirs","multi"]
+ },
+ {
+  id:"manual-eva-montaudran",name:"EVA Toulouse Montaudran",city:"Toulouse",
+  address:"9 avenue de la Marcaissonne, 31400 Toulouse, France",
+  phone:"05 61 45 07 88",website:"",
+  booking:"",
+  activities:"Arène de réalité virtuelle • Jeux en équipe",
+  categories:["loisirs","multi"]
+ }
+];
 
 let selectedCategory=null;
 let userLat=null,userLon=null;
@@ -373,9 +282,11 @@ function chooseCategory(cat,button){
  document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
  button.classList.add("active");
  document.getElementById("resultTitle").textContent=categories[cat].title;
-
  if(userLat!==null)searchPlaces();
- else setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher.");
+ else{
+  renderPlaces(getManualPlaces(cat));
+  setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
+ }
 }
 
 function locateMe(){
@@ -398,12 +309,23 @@ function locateMe(){
 }
 
 function distanceKm(lat1,lon1,lat2,lon2){
- const R=6371;
- const rad=x=>x*Math.PI/180;
+ const R=6371,rad=x=>x*Math.PI/180;
  const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
  const a=Math.sin(dLat/2)**2+
  Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function getManualPlaces(cat){
+ return manualPlaces.filter(place=>place.categories.includes(cat)).map(place=>({
+  ...place,manual:true,distance:null
+ }));
+}
+
+function normalizeName(value){
+ return String(value||"").toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9]/g,"");
 }
 
 async function searchPlaces(){
@@ -413,13 +335,10 @@ async function searchPlaces(){
  const category=categories[selectedCategory];
  const selectors=category.query;
  const around=`(around:${radius*1000},${userLat},${userLon})`;
-
  const blocks=selectors.flatMap(selector=>
   ["node","way","relation"].map(type=>type+selector+around)
  );
-
  const query=`[out:json][timeout:40];(${blocks.join(";")};);out center tags;`;
-
  const endpoints=[
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
@@ -431,7 +350,6 @@ async function searchPlaces(){
  '<div class="empty">Chargement des résultats...</div>';
 
  let data=null;
-
  for(const endpoint of endpoints){
   try{
    const response=await fetch(endpoint,{
@@ -445,32 +363,43 @@ async function searchPlaces(){
   }catch(e){}
  }
 
- if(!data){
-  setStatus("Le service de recherche est momentanément indisponible. Réessaie dans un instant.");
-  document.getElementById("results").innerHTML=
-  '<div class="empty">Impossible de charger les résultats.</div>';
-  return;
+ let nearby=[];
+ if(data&&Array.isArray(data.elements)){
+  nearby=data.elements.map(item=>{
+   const tags=item.tags||{};
+   const lat=item.lat??item.center?.lat;
+   const lon=item.lon??item.center?.lon;
+   if(lat===undefined||lon===undefined)return null;
+   return{
+    id:item.type+"-"+item.id,tags,lat,lon,
+    name:tags.name||tags.brand||tags.operator||"Établissement sans nom",
+    distance:distanceKm(userLat,userLon,lat,lon),
+    manual:false
+   };
+  }).filter(p=>p&&p.distance<=radius)
+    .filter((p,index,arr)=>arr.findIndex(x=>x.id===p.id)===index);
  }
 
- currentPlaces=data.elements.map(item=>{
-  const tags=item.tags||{};
-  const lat=item.lat??item.center?.lat;
-  const lon=item.lon??item.center?.lon;
-  if(lat===undefined||lon===undefined)return null;
+ /* Ajout des fiches permanentes, sans doublons si OSM les a déjà trouvées. */
+ const permanent=getManualPlaces(selectedCategory);
+ const nearbyNames=nearby.map(p=>normalizeName(p.name));
+ const missingManual=permanent.filter(p=>
+  !nearbyNames.some(name=>name===normalizeName(p.name)||
+   (name.length>5&&normalizeName(p.name).includes(name))||
+   (normalizeName(p.name).length>5&&name.includes(normalizeName(p.name))))
+ );
 
-  return{
-   id:item.type+"-"+item.id,
-   tags,lat,lon,
-   name:tags.name||tags.brand||tags.operator||"Établissement sans nom",
-   distance:distanceKm(userLat,userLon,lat,lon)
-  };
- })
- .filter(p=>p&&p.distance<=radius)
- .filter((p,index,arr)=>arr.findIndex(x=>x.id===p.id)===index)
- .sort((a,b)=>a.distance-b.distance);
+ currentPlaces=[
+  ...nearby.sort((a,b)=>a.distance-b.distance),
+  ...missingManual
+ ];
 
  renderPlaces(currentPlaces);
- setStatus(currentPlaces.length+" établissement(s) trouvé(s) dans un rayon de "+radius+" km.");
+ if(!data){
+  setStatus("Recherche automatique momentanément indisponible. Les fiches permanentes restent affichées.");
+ }else{
+  setStatus(nearby.length+" établissement(s) trouvé(s) autour de toi, plus "+missingManual.length+" fiche(s) permanente(s).");
+ }
 }
 
 function escapeHTML(value){
@@ -486,60 +415,67 @@ function validURL(value){
  try{return new URL(url).href}catch(e){return ""}
 }
 
+function googleSearchUrl(text){
+ return "https://www.google.com/search?q="+encodeURIComponent(text);
+}
+
 function renderPlaces(places){
  const results=document.getElementById("results");
-
  if(!places.length){
-  results.innerHTML=
-  '<div class="empty">Aucun établissement trouvé dans ce rayon.<br>Essaie un rayon plus grand ou une autre catégorie.</div>';
+  results.innerHTML='<div class="empty">Aucun établissement trouvé dans cette catégorie.</div>';
   return;
  }
 
  results.innerHTML=places.map(place=>{
-  const t=place.tags;
-
-  const address=[
-   t["addr:housenumber"],
-   t["addr:street"],
-   t["addr:postcode"],
-   t["addr:city"]
+  const manual=place.manual===true;
+  const t=place.tags||{};
+  const address=manual?place.address:[
+   t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]
   ].filter(Boolean).join(" ");
-
-  const website=validURL(t.website||t["contact:website"]||t.url);
-  const phone=t.phone||t["contact:phone"]||"";
-  const hours=t.opening_hours||"";
-  const booking=validURL(t.booking||t["contact:booking"]);
-
-  const mapUrl=`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`;
-  const wazeUrl=`https://waze.com/ul?ll=${place.lat}%2C${place.lon}&navigate=yes`;
-  const reviewUrl="https://www.google.com/search?q="+encodeURIComponent(place.name+" avis photos");
+  const name=place.name;
+  const website=manual?validURL(place.website):validURL(t.website||t["contact:website"]||t.url);
+  const phone=manual?place.phone:(t.phone||t["contact:phone"]||"");
+  const hours=manual?"":(t.opening_hours||"");
+  const booking=manual?validURL(place.booking):validURL(t.booking||t["contact:booking"]);
+  const destination=manual?encodeURIComponent(place.address):`${place.lat},${place.lon}`;
+  const mapUrl=manual?
+   `https://www.google.com/maps/dir/?api=1&destination=${destination}`:
+   `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+  const wazeUrl=manual?
+   `https://waze.com/ul?q=${destination}&navigate=yes`:
+   `https://waze.com/ul?ll=${place.lat}%2C${place.lon}&navigate=yes`;
+  const reviewUrl=googleSearchUrl(name+" avis photos");
 
   let programLabel="",programUrl="";
-
   if(selectedCategory==="cinema")programLabel="🎬 FILMS & SÉANCES";
   if(selectedCategory==="theatre")programLabel="🎭 PROGRAMME";
   if(selectedCategory==="concert")programLabel="🎤 CONCERTS À VENIR";
-
-  if(programLabel)programUrl=website||"https://www.google.com/search?q="+encodeURIComponent(place.name+" programme");
+  if(programLabel)programUrl=website||googleSearchUrl(name+" programme");
 
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
+  const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
+  const distanceText=manual?
+   "Fiche permanente – "+escapeHTML(place.city):
+   place.distance.toFixed(1)+" km de ta position";
 
   return `<article class="place">
-   <h3>${escapeHTML(place.name)}</h3>
+   ${manual?'<span class="permanent">♛ FICHE PERMANENTE OUT-FUN</span>':""}
+   <h3>${escapeHTML(name)}</h3>
    <p>📍 ${escapeHTML(address||"Adresse non renseignée dans OpenStreetMap")}</p>
-   <p>📏 ${place.distance.toFixed(1)} km de ta position</p>
+   <p>📏 ${distanceText}</p>
+   ${manual&&place.activities?`<p>🎯 ${escapeHTML(place.activities)}</p>`:""}
    ${hours?`<p>🕒 Horaires indiqués : ${escapeHTML(hours)}</p>`:""}
    ${phone?`<p>☎️ ${escapeHTML(phone)}</p>`:""}
    <div class="actions">
     ${website?`<a href="${escapeHTML(website)}" target="_blank" rel="noopener">🌐 SITE INTERNET</a>`:""}
     ${phoneLink?`<a href="${escapeHTML(phoneLink)}">☎️ APPELER</a>`:""}
-    ${booking?`<a href="${escapeHTML(booking)}" target="_blank" rel="noopener">📅 RÉSERVER</a>`:`<a href="https://www.google.com/search?q=${encodeURIComponent("réserver "+place.name+" "+address)}" target="_blank" rel="noopener">📅 RÉSERVER</a>`}
+    <a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>
     ${programLabel?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${programLabel}</a>`:""}
     <a class="secondary" href="${mapUrl}" target="_blank" rel="noopener">📍 GOOGLE MAPS</a>
     <a class="secondary" href="${wazeUrl}" target="_blank" rel="noopener">🚘 WAZE</a>
     <a class="secondary" href="${reviewUrl}" target="_blank" rel="noopener">⭐ AVIS & PHOTOS</a>
    </div>
-   ${!website?'<p class="small">Site internet non renseigné dans OpenStreetMap.</p>':""}
+   ${!website?'<p class="small">Lien officiel non renseigné. Le bouton Réserver / Infos permet de rechercher les informations de cet établissement.</p>':""}
   </article>`;
  }).join("");
 
@@ -559,3 +495,4 @@ document.getElementById("radius").addEventListener("change",()=>{
 </script>
 </body>
 </html>
+
