@@ -25,19 +25,9 @@ header{text-align:center;padding:22px 12px 12px}
  box-shadow:0 8px 30px #000b,0 0 18px #d8b66d33;
  position:relative;overflow:hidden;isolation:isolate;
 }
-.hero-image::before,.hero-image::after{
- content:"";position:absolute;left:-20%;width:140%;pointer-events:none;z-index:2;
-}
-.hero-image::before{
- bottom:0;height:48%;
- background:repeating-linear-gradient(176deg,transparent 0 12px,rgba(255,230,160,.28) 13px,transparent 16px 27px);
- mix-blend-mode:screen;animation:outFunWaves 6s ease-in-out infinite alternate;
-}
-.hero-image::after{
- bottom:5%;height:35%;
- background:repeating-linear-gradient(3deg,transparent 0 9px,rgba(255,255,255,.2) 10px,transparent 13px 22px);
- filter:blur(1px);opacity:.7;animation:outFunShimmer 4s ease-in-out infinite alternate;
-}
+.hero-image::before,.hero-image::after{content:"";position:absolute;left:-20%;width:140%;pointer-events:none;z-index:2}
+.hero-image::before{bottom:0;height:48%;background:repeating-linear-gradient(176deg,transparent 0 12px,rgba(255,230,160,.28) 13px,transparent 16px 27px);mix-blend-mode:screen;animation:outFunWaves 6s ease-in-out infinite alternate}
+.hero-image::after{bottom:5%;height:35%;background:repeating-linear-gradient(3deg,transparent 0 9px,rgba(255,255,255,.2) 10px,transparent 13px 22px);filter:blur(1px);opacity:.7;animation:outFunShimmer 4s ease-in-out infinite alternate}
 @keyframes outFunWaves{from{transform:translateX(-4%) skewX(-4deg);background-position:0 0}to{transform:translateX(4%) skewX(4deg);background-position:100px 20px}}
 @keyframes outFunShimmer{from{transform:translateX(-3%) translateY(3px)}to{transform:translateX(3%) translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.hero-image::before,.hero-image::after{animation:none}}
@@ -51,10 +41,7 @@ button,select,input{font:inherit}
 .controls input,.controls select,.search{width:100%;padding:13px;border-radius:9px;border:1px solid #a98542;background:#111;color:white}
 .search{margin-top:10px}
 .universal-search{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.universal-search input{
- width:100%;padding:15px;border-radius:9px;border:1px solid #d8b66d;
- background:#111;color:white;font-size:14px;
-}
+.universal-search input{width:100%;padding:15px;border-radius:9px;border:1px solid #d8b66d;background:#111;color:white;font-size:14px}
 .universal-search button{width:100%}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .category{
@@ -88,6 +75,7 @@ button,select,input{font:inherit}
 .category[data-cat="parcs-aquatiques"]{background-image:url('https://images.unsplash.com/photo-1560090995-01632a28895b?w=700')}
 .category[data-cat="centres-commerciaux"]{background-image:url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=700')}
 .category[data-cat="hotels"]{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700')}
+.category[data-cat="supermarches"]{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=700')}
 /* ANIMATIONS DES RUBRIQUES */
 .motion{position:absolute;top:7px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;pointer-events:none;font-style:normal}
 .motion span{display:inline-block;filter:drop-shadow(0 3px 4px #000)}
@@ -202,7 +190,7 @@ button,select,input{font:inherit}
   </select>
  </div>
  <div class="universal-search">
-  <input id="universalSearch" type="search" placeholder="🔎 Restaurant, cinéma, bowling, nom d'un lieu...">
+  <input id="universalSearch" type="search" placeholder="🔎 Restaurant, cinéma, bowling, supermarché...">
   <button class="gold-btn" onclick="runUniversalSearch()">RECHERCHER</button>
  </div>
  <input class="search" id="filter" placeholder="🔎 Filtrer les établissements affichés..." oninput="filterResults()">
@@ -275,12 +263,14 @@ button,select,input{font:inherit}
    <span class="motion water-motion"><span class="slide">🛝</span><span class="splash">💦</span></span>
    <span class="emoji">🏝️</span><strong>PARCS AQUATIQUES</strong>
   </button>
-  <!-- NOUVELLES CATÉGORIES -->
   <button class="category" data-cat="centres-commerciaux" onclick="chooseCategory('centres-commerciaux',this)">
    <span class="emoji">🛍️</span><strong>CENTRES COMMERCIAUX</strong>
   </button>
   <button class="category" data-cat="hotels" onclick="chooseCategory('hotels',this)">
    <span class="emoji">🏨</span><strong>HÔTELS</strong>
+  </button>
+  <button class="category" data-cat="supermarches" onclick="chooseCategory('supermarches',this)">
+   <span class="emoji">🛒</span><strong>SUPERMARCHÉS</strong>
   </button>
  </div>
 </section>
@@ -308,7 +298,14 @@ const categories={
  "grands-parcs":{title:"GRANDS PARCS D'ATTRACTIONS",query:['["tourism"="theme_park"]','["leisure"="theme_park"]']},
  "parcs-aquatiques":{title:"PARCS AQUATIQUES",query:['["leisure"="water_park"]','["tourism"="water_park"]']},
  "centres-commerciaux":{title:"CENTRES COMMERCIAUX",query:['["shop"="mall"]','["landuse"="retail"]']},
- hotels:{title:"HÔTELS",query:['["tourism"~"^(hotel|motel|hostel|guest_house)$"]']}
+ hotels:{title:"HÔTELS",query:['["tourism"~"^(hotel|motel|hostel|guest_house)$"]']},
+ supermarches:{title:"SUPERMARCHÉS",query:[
+  '["shop"="supermarket"]',
+  '["shop"="convenience"]',
+  '["brand"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]',
+  '["name"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]',
+  '["operator"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]'
+ ]}
 };
 const majorConcertHalls=[
  {id:"concert-ladefense",name:"Paris La Défense Arena",city:"Nanterre",country:"France",lat:48.8958,lon:2.2292,website:"https://www.parisladefense-arena.com/"},
@@ -453,7 +450,8 @@ async function runUniversalSearch(){
   "grands-parcs":["parc attraction","parc d'attraction","parc d attractions","disneyland","europa-park","futuroscope","astérix"],
   "parcs-aquatiques":["parc aquatique","parcs aquatiques","aquapark","aqualand","aquascope"],
   "centres-commerciaux":["centre commercial","centres commerciaux","galerie marchande","centre shopping","mall"],
-  hotels:["hotel","hôtel","hotels","hôtels","hébergement"]
+  hotels:["hotel","hôtel","hotels","hôtels","hébergement"],
+  supermarches:["supermarché","supermarchés","supermarche","supermarches","intermarché","intermarche","carrefour","lidl","e.leclerc","leclerc","auchan"]
  };
  const normalized=normalizeName(term);
  let matchedCategory=null;
@@ -577,6 +575,7 @@ async function searchPlaces(){
  else if(selectedCategory==="parcs-aquatiques")setStatus("Tous les parcs aquatiques restent affichés, classés par distance depuis ta position GPS.");
  else if(selectedCategory==="zoo")setStatus("Tous les grands zoos restent affichés, classés par distance depuis ta position GPS.");
  else if(selectedCategory==="concert")setStatus("Toutes les grandes salles de concert restent affichées, classées par distance depuis ta position GPS.");
+ else if(selectedCategory==="supermarches")setStatus(data?nearby.length+" magasin(s) trouvé(s) dans un rayon de "+radius+" km. Les enseignes dépendent des données cartographiques disponibles.":"Recherche des supermarchés momentanément indisponible. Réessaie.");
  else setStatus(data?nearby.length+" établissement(s) trouvé(s), plus "+missingManual.length+" fiche(s) permanente(s).":"Recherche automatique indisponible. Les fiches permanentes restent affichées.");
 }
 function escapeHTML(value){return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
@@ -612,17 +611,21 @@ function renderPlaces(places){
   if(featured){programLabel=water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS";programUrl=website||googleSearchUrl(name+" billets tarifs officiels")}
   if(selectedCategory==="hotels"){programLabel="🏨 RÉSERVATION & DISPONIBILITÉS";programUrl=website||googleSearchUrl(name+" hôtel réservation")}
   if(selectedCategory==="centres-commerciaux"){programLabel="🛍️ BOUTIQUES & INFORMATIONS";programUrl=website||googleSearchUrl(name+" boutiques horaires")}
+  if(selectedCategory==="supermarches"){programLabel="🛒 MAGASIN & HORAIRES";programUrl=website||googleSearchUrl(name+" horaires magasin")}
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
   let distanceText;
   if(featured||concertVenue||featuredZoo)distanceText=place.distance!==null&&place.distance!==undefined?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)":"Active le GPS pour calculer la distance";
   else if(manual)distanceText="Fiche permanente – "+escapeHTML(place.city);
   else distanceText=place.distance.toFixed(1)+" km de ta position";
+  const brandInfo=selectedCategory==="supermarches"?
+   `<p>🏷️ Enseigne : ${escapeHTML(t.brand||t.operator||name)}</p>`:"";
   return `<article class="place">
    ${manual?'<span class="permanent">♛ '+(featuredZoo?"GRAND ZOO RÉFÉRENCÉ":featured?(water?"PARC AQUATIQUE RÉFÉRENCÉ":"GRAND PARC RÉFÉRENCÉ"):concertVenue?"GRANDE SALLE RÉFÉRENCÉE":"FICHE PERMANENTE OUT-FUN")+'</span>':""}
-   <h3>${featuredZoo?"🦁 ":featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":""}${escapeHTML(name)}</h3>
+   <h3>${featuredZoo?"🦁 ":featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":selectedCategory==="supermarches"?"🛒 ":""}${escapeHTML(name)}</h3>
    <p>📍 ${escapeHTML(address||"Adresse non renseignée dans OpenStreetMap")}</p>
    <p>📏 ${distanceText}</p>
+   ${brandInfo}
    ${manual&&place.activities?`<p>🎯 ${escapeHTML(place.activities)}</p>`:""}
    ${hours?`<p>🕒 Horaires indiqués : ${escapeHTML(hours)}</p>`:""}
    ${phone?`<p>☎️ ${escapeHTML(phone)}</p>`:""}
