@@ -50,7 +50,6 @@ button,select,input{font:inherit}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .controls input,.controls select,.search{width:100%;padding:13px;border-radius:9px;border:1px solid #a98542;background:#111;color:white}
 .search{margin-top:10px}
-/* NOUVELLE RECHERCHE GÉNÉRALE */
 .universal-search{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .universal-search input{
  width:100%;padding:15px;border-radius:9px;border:1px solid #d8b66d;
@@ -87,6 +86,8 @@ button,select,input{font:inherit}
 .category[data-cat="zoo"]{background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?w=700')}
 .category[data-cat="grands-parcs"]{background-image:url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=700')}
 .category[data-cat="parcs-aquatiques"]{background-image:url('https://images.unsplash.com/photo-1560090995-01632a28895b?w=700')}
+.category[data-cat="centres-commerciaux"]{background-image:url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=700')}
+.category[data-cat="hotels"]{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700')}
 /* ANIMATIONS DES RUBRIQUES */
 .motion{position:absolute;top:7px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;pointer-events:none;font-style:normal}
 .motion span{display:inline-block;filter:drop-shadow(0 3px 4px #000)}
@@ -200,7 +201,6 @@ button,select,input{font:inherit}
    <option value="30">Rayon 30 km</option>
   </select>
  </div>
- <!-- NOUVELLE BARRE DE RECHERCHE -->
  <div class="universal-search">
   <input id="universalSearch" type="search" placeholder="🔎 Restaurant, cinéma, bowling, nom d'un lieu...">
   <button class="gold-btn" onclick="runUniversalSearch()">RECHERCHER</button>
@@ -275,6 +275,13 @@ button,select,input{font:inherit}
    <span class="motion water-motion"><span class="slide">🛝</span><span class="splash">💦</span></span>
    <span class="emoji">🏝️</span><strong>PARCS AQUATIQUES</strong>
   </button>
+  <!-- NOUVELLES CATÉGORIES -->
+  <button class="category" data-cat="centres-commerciaux" onclick="chooseCategory('centres-commerciaux',this)">
+   <span class="emoji">🛍️</span><strong>CENTRES COMMERCIAUX</strong>
+  </button>
+  <button class="category" data-cat="hotels" onclick="chooseCategory('hotels',this)">
+   <span class="emoji">🏨</span><strong>HÔTELS</strong>
+  </button>
  </div>
 </section>
 <section class="panel" id="resultPanel">
@@ -299,7 +306,9 @@ const categories={
  musee:{title:"MUSÉES",query:['["tourism"="museum"]','["amenity"="museum"]']},
  zoo:{title:"ZOOS & PARCS ANIMALIERS",query:['["tourism"="zoo"]','["leisure"="wildlife_park"]']},
  "grands-parcs":{title:"GRANDS PARCS D'ATTRACTIONS",query:['["tourism"="theme_park"]','["leisure"="theme_park"]']},
- "parcs-aquatiques":{title:"PARCS AQUATIQUES",query:['["leisure"="water_park"]','["tourism"="water_park"]']}
+ "parcs-aquatiques":{title:"PARCS AQUATIQUES",query:['["leisure"="water_park"]','["tourism"="water_park"]']},
+ "centres-commerciaux":{title:"CENTRES COMMERCIAUX",query:['["shop"="mall"]','["landuse"="retail"]']},
+ hotels:{title:"HÔTELS",query:['["tourism"~"^(hotel|motel|hostel|guest_house)$"]']}
 };
 const majorConcertHalls=[
  {id:"concert-ladefense",name:"Paris La Défense Arena",city:"Nanterre",country:"France",lat:48.8958,lon:2.2292,website:"https://www.parisladefense-arena.com/"},
@@ -393,7 +402,14 @@ function locateMe(){
  setStatus("Recherche de ta position...");
  navigator.geolocation.getCurrentPosition(position=>{
   userLat=position.coords.latitude;userLon=position.coords.longitude;
-  if(!selectedCategory){setStatus("Position trouvée ! Choisis une catégorie ou lance une recherche.");return}
+  if(!selectedCategory){
+   if(document.getElementById("universalSearch").value.trim()){
+    runUniversalSearch();
+   }else{
+    setStatus("Position trouvée ! Choisis une catégorie ou lance une recherche.");
+   }
+   return;
+  }
   searchPlaces();
  },()=>setStatus("Position non disponible. Autorise la localisation dans les réglages de Safari."),
  {enableHighAccuracy:true,timeout:15000,maximumAge:60000});
@@ -412,7 +428,6 @@ function getManualPlaces(cat){
  return manualPlaces.filter(p=>p.categories.includes(cat)).map(p=>({...p,manual:true,distance:null}));
 }
 function normalizeName(value){return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
-/* RECHERCHE GÉNÉRALE : CATÉGORIE OU NOM D'UN LIEU */
 async function runUniversalSearch(){
  const input=document.getElementById("universalSearch");
  const term=input.value.trim();
@@ -436,7 +451,9 @@ async function runUniversalSearch(){
   musee:["musée","musee","musées"],
   zoo:["zoo","parc animalier"],
   "grands-parcs":["parc attraction","parc d'attraction","parc d attractions","disneyland","europa-park","futuroscope","astérix"],
-  "parcs-aquatiques":["parc aquatique","parcs aquatiques","aquapark","aqualand","aquascope"]
+  "parcs-aquatiques":["parc aquatique","parcs aquatiques","aquapark","aqualand","aquascope"],
+  "centres-commerciaux":["centre commercial","centres commerciaux","galerie marchande","centre shopping","mall"],
+  hotels:["hotel","hôtel","hotels","hôtels","hébergement"]
  };
  const normalized=normalizeName(term);
  let matchedCategory=null;
@@ -593,6 +610,8 @@ function renderPlaces(places){
   if(selectedCategory==="musee"){programLabel="🖼️ EXPOSITIONS & TARIFS";programUrl=website||googleSearchUrl(name+" expositions tarifs")}
   if(selectedCategory==="zoo"){programLabel="🦁 ANIMAUX & VISITES";programUrl=website||googleSearchUrl(name+" animaux horaires tarifs")}
   if(featured){programLabel=water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS";programUrl=website||googleSearchUrl(name+" billets tarifs officiels")}
+  if(selectedCategory==="hotels"){programLabel="🏨 RÉSERVATION & DISPONIBILITÉS";programUrl=website||googleSearchUrl(name+" hôtel réservation")}
+  if(selectedCategory==="centres-commerciaux"){programLabel="🛍️ BOUTIQUES & INFORMATIONS";programUrl=website||googleSearchUrl(name+" boutiques horaires")}
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
   let distanceText;
