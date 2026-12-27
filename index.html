@@ -75,6 +75,7 @@ button,select,input{font:inherit}
 .category[data-cat="theatre"]{background-image:url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=700')}
 .category[data-cat="concert"]{background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700')}
 .category[data-cat="musee"]{background-image:url('https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=700')}
+.category[data-cat="zoo"]{background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?w=700')}
 
 .cinema-popcorn{position:absolute;right:7px;top:3px;width:65px;height:75px;pointer-events:none}
 .popcorn-bucket{
@@ -157,6 +158,7 @@ button,select,input{font:inherit}
   <button class="category" data-cat="theatre" onclick="chooseCategory('theatre',this)"><span class="emoji">🎭</span><strong>THÉÂTRES</strong></button>
   <button class="category" data-cat="concert" onclick="chooseCategory('concert',this)"><span class="emoji">🎤</span><strong>SALLES DE CONCERT</strong></button>
   <button class="category" data-cat="musee" onclick="chooseCategory('musee',this)"><span class="emoji">🏛️</span><strong>MUSÉES</strong></button>
+  <button class="category" data-cat="zoo" onclick="chooseCategory('zoo',this)"><span class="emoji">🦁</span><strong>ZOOS & PARCS ANIMALIERS</strong></button>
  </div>
 </section>
 
@@ -180,7 +182,8 @@ const categories={
  escape:{title:"ESCAPE GAME",query:['["leisure"="escape_game"]']},
  theatre:{title:"THÉÂTRES",query:['["amenity"="theatre"]']},
  concert:{title:"SALLES DE CONCERT",query:['["amenity"~"music_venue|events_venue"]']},
- musee:{title:"MUSÉES",query:['["tourism"="museum"]','["amenity"="museum"]']}
+ musee:{title:"MUSÉES",query:['["tourism"="museum"]','["amenity"="museum"]']},
+ zoo:{title:"ZOOS & PARCS ANIMALIERS",query:['["tourism"="zoo"]','["leisure"="wildlife_park"]']}
 };
 
 const manualPlaces=[
@@ -299,6 +302,7 @@ function renderPlaces(places){
   if(selectedCategory==="theatre"){programLabel="🎭 PROGRAMME";programUrl=website||googleSearchUrl(name+" programme")}
   if(selectedCategory==="concert"){programLabel="🎤 CONCERTS À VENIR";programUrl=website||googleSearchUrl(name+" concerts")}
   if(selectedCategory==="musee"){programLabel="🖼️ EXPOSITIONS & TARIFS";programUrl=website||googleSearchUrl(name+" expositions tarifs")}
+  if(selectedCategory==="zoo"){programLabel="🦁 ANIMAUX & VISITES";programUrl=website||googleSearchUrl(name+" animaux horaires tarifs")}
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
   const distanceText=manual?"Fiche permanente – "+escapeHTML(place.city):place.distance.toFixed(1)+" km de ta position";
