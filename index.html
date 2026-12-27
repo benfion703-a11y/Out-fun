@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -64,6 +65,7 @@ button,select,input{font:inherit}
 .category[data-cat="centres-commerciaux"]{background-image:url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=700')}
 .category[data-cat="hotels"]{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700')}
 .category[data-cat="supermarches"]{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=700')}
+
 /* ANIMATIONS DES RUBRIQUES */
 .motion{position:absolute;top:7px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;pointer-events:none;font-style:normal}
 .motion span{display:inline-block;filter:drop-shadow(0 3px 4px #000)}
@@ -132,6 +134,7 @@ button,select,input{font:inherit}
 @keyframes slideMove{0%,100%{transform:translateY(2px) rotate(-8deg)}50%{transform:translateY(-5px) rotate(8deg)}}
 @keyframes splashMove{0%,100%{transform:translateY(4px) scale(.9)}50%{transform:translateY(-5px) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.motion span,.popcorn-grain{animation:none!important}}
+
 .status{color:#e5c986;font-size:13px;line-height:1.5;margin-top:12px}
 .results{display:grid;gap:12px}
 .place{border:1px solid #9c793e;border-radius:13px;padding:14px;background:rgba(0,0,0,.88)}
@@ -140,11 +143,22 @@ button,select,input{font:inherit}
 .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .actions a{text-decoration:none;color:#111;background:#d8b66d;border-radius:7px;padding:9px 10px;font-size:11px;font-weight:bold}
 .actions a.secondary{background:#242424;color:#e8c879;border:1px solid #a98542}
+
+/* FICHES HÔTELS DES PARCS */
+.hotel-list{margin-top:14px;padding:12px;border:1px solid rgba(216,182,109,.55);border-radius:11px;background:rgba(20,17,11,.9)}
+.hotel-list h4{margin:0 0 10px;color:#e5c986;font-size:13px;letter-spacing:1px}
+.hotel-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;margin-top:7px;border:1px solid #59472b;border-radius:8px;background:#111;text-decoration:none;color:#fff;transition:background .2s,border-color .2s}
+.hotel-card:active{background:#292014;border-color:#d8b66d}
+.hotel-name{font-size:12px;font-weight:bold;line-height:1.4}
+.hotel-stars{display:block;color:#e5c986;font-size:11px;letter-spacing:2px;margin-top:3px}
+.hotel-grade{font-size:10px;color:#c9c9c9;white-space:nowrap}
+.hotel-arrow{color:#e5c986;font-size:17px;flex-shrink:0}
+.hotel-note{font-size:11px!important;color:#c8b994!important;margin-top:10px!important;line-height:1.5}
 .empty{text-align:center;color:#ddd;padding:20px;font-size:13px}
 .permanent{display:inline-block;color:#e5c986;border:1px solid #9c793e;border-radius:6px;padding:4px 7px;font-size:10px;letter-spacing:1px;margin-bottom:8px}
 .hidden{display:none!important}
 .footer{text-align:center;color:#bda36d;font-size:10px;letter-spacing:2px;padding:20px}
-@media(max-width:450px){.logo{font-size:31px}.hero-image{height:190px}.categories{gap:7px}.category{min-height:105px}.category .emoji{font-size:24px}.category strong{font-size:9px}.cinema-popcorn{transform:scale(.85);transform-origin:top right}.motion{transform:scale(.88);transform-origin:top center}}
+@media(max-width:450px){.logo{font-size:31px}.hero-image{height:190px}.categories{gap:7px}.category{min-height:105px}.category .emoji{font-size:24px}.category strong{font-size:9px}.cinema-popcorn{transform:scale(.85);transform-origin:top right}.motion{transform:scale(.88);transform-origin:top center}.hotel-card{padding:9px}.hotel-name{font-size:11px}}
 </style>
 </head>
 <body>
@@ -223,6 +237,7 @@ const categories={
  hotels:{title:"HÔTELS",query:['["tourism"~"^(hotel|motel|hostel|guest_house)$"]']},
  supermarches:{title:"SUPERMARCHÉS",query:['["shop"="supermarket"]','["shop"="convenience"]','["brand"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]','["name"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]','["operator"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]']}
 };
+
 const majorConcertHalls=[
  {id:"concert-ladefense",name:"Paris La Défense Arena",city:"Nanterre",country:"France",lat:48.8958,lon:2.2292,website:"https://www.parisladefense-arena.com/"},
  {id:"concert-accor",name:"Accor Arena",city:"Paris",country:"France",lat:48.8386,lon:2.3786,website:"https://www.accorarena.com/"},
@@ -237,6 +252,7 @@ const majorConcertHalls=[
  {id:"concert-zenith-strasbourg",name:"Zénith de Strasbourg",city:"Eckbolsheim – Strasbourg",country:"France",lat:48.6440,lon:7.7520,website:"https://www.zenith-strasbourg.fr/"},
  {id:"concert-nikaia",name:"Palais Nikaïa",city:"Nice",country:"France",lat:43.7040,lon:7.1920,website:"https://www.nikaia.fr/"}
 ];
+
 const majorParks=[
  {id:"park-disney",name:"Disneyland Paris",city:"Chessy",country:"France",lat:48.8674,lon:2.7836,website:"https://www.disneylandparis.com/"},
  {id:"park-europa",name:"Europa-Park",city:"Rust",country:"Allemagne",lat:48.267,lon:7.722,website:"https://www.europapark.de/"},
@@ -250,6 +266,7 @@ const majorParks=[
  {id:"park-pal",name:"Le PAL",city:"Saint-Pourçain-sur-Besbre",country:"France",lat:46.503,lon:3.635,website:"https://www.lepal.com/"},
  {id:"park-fraispertuis",name:"Fraispertuis-City",city:"Jeanmenil",country:"France",lat:48.306,lon:6.764,website:"https://www.fraispertuis-city.fr/"}
 ];
+
 const waterParks=[
  {id:"water-aquascope",name:"Aquascope – Futuroscope",city:"Chasseneuil-du-Poitou",country:"France",lat:46.669,lon:0.369,website:"https://www.aquascope.fr/",activities:"Parc aquatique indoor • Toboggans • Univers immersifs"},
  {id:"water-caribe",name:"Caribe Aquatic Park – PortAventura",city:"Salou",country:"Espagne",lat:41.087,lon:1.157,website:"https://www.portaventuraworld.com/",activities:"Parc aquatique • Toboggans • Piscines • Rivière tranquille"},
@@ -264,6 +281,115 @@ const waterParks=[
  {id:"water-aqualand-ste",name:"Aqualand Sainte-Maxime",city:"Sainte-Maxime",country:"France",lat:43.31,lon:6.64,website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
  {id:"water-center-villages",name:"Aqua Mundo – Villages Nature Paris",city:"Villeneuve-le-Comte",country:"France",lat:48.84,lon:2.83,website:"https://www.centerparcs.fr/",activities:"Espace aquatique couvert • Piscines • Jeux d'eau"}
 ];
+
+/* HÔTELS ET CLASSEMENTS DES GRANDS PARCS
+   Les liens ouvrent les pages officielles des hôtels ou des hébergements du parc. */
+const parkHotels={
+ "park-disney":{
+  title:"HÔTELS DISNEYLAND PARIS",
+  hotels:[
+   {name:"Disneyland Hotel",stars:5,url:"https://www.disneylandparis.com/fr-fr/hotels/disneyland-hotel/"},
+   {name:"Disney Hotel New York – The Art of Marvel",stars:4,url:"https://www.disneylandparis.com/fr-fr/hotels/"},
+   {name:"Disney Newport Bay Club",stars:4,url:"https://www.disneylandparis.com/fr-fr/hotels/"},
+   {name:"Disney Sequoia Lodge",stars:3,url:"https://www.disneylandparis.com/fr-fr/hotels/"},
+   {name:"Disney Hotel Cheyenne",stars:3,url:"https://www.disneylandparis.com/fr-fr/hotels/"},
+   {name:"Disney Hotel Santa Fe",stars:2,url:"https://www.disneylandparis.com/fr-fr/hotels/"}
+  ],
+  note:"Les fiches ouvrent le site officiel Disney. Certains liens conduisent à la page générale des hôtels."
+ },
+ "park-europa":{
+  title:"HÔTELS D'EUROPA-PARK",
+  hotels:[
+   {name:"Hotel Colosseo",stars:4,url:"https://www.europapark.de/en/hotels"},
+   {name:"Hotel Bell Rock",stars:4,url:"https://www.europapark.de/en/hotels"},
+   {name:"Hotel Santa Isabel",stars:4,url:"https://www.europapark.de/en/hotels"},
+   {name:"Krønasår – The Museum Hotel",stars:4,url:"https://www.europapark.de/en/hotels"},
+   {name:"Hotel El Andaluz",stars:4,url:"https://www.europapark.de/en/hotels"},
+   {name:"Hotel Castillo Alcazar",stars:4,url:"https://www.europapark.de/en/hotels"}
+  ],
+  note:"Hôtels du complexe Europa-Park, catégorie 4 étoiles supérieur."
+ },
+ "park-asterix":{
+  title:"HÔTELS DU PARC ASTÉRIX",
+  hotels:[
+   {name:"Les Quais de Lutèce",stars:4,url:"https://www.parcasterix.fr/sejourner/hotels"},
+   {name:"La Cité Suspendue",stars:3,url:"https://www.parcasterix.fr/sejourner/hotels"},
+   {name:"Les Trois Hiboux",stars:3,url:"https://www.parcasterix.fr/sejourner/hotels"},
+   {name:"L'Odyssée Hôtel",stars:4,url:"https://www.parcasterix.fr/sejourner/hotels"}
+  ],
+  note:"L'Odyssée Hôtel est annoncé pour 2027 : vérifie son ouverture et les disponibilités sur le site officiel."
+ },
+ "park-futuroscope":{
+  title:"HÔTELS DU FUTUROSCOPE",
+  hotels:[
+   {name:"Hôtel Station Cosmos",stars:4,url:"https://www.futuroscope.com/sejourner/hotels"},
+   {name:"Hôtel du Futuroscope",stars:2,url:"https://www.futuroscope.com/sejourner/hotels"}
+  ],
+  note:"Les autres hébergements partenaires sont consultables sur le site officiel du Futuroscope."
+ },
+ "park-portaventura":{
+  title:"HÔTELS PORTAVENTURA WORLD",
+  hotels:[
+   {name:"Mansión de Lucy",stars:5,url:"https://www.portaventuraworld.com/en/hotels"},
+   {name:"Hotel PortAventura",stars:4,url:"https://www.portaventuraworld.com/en/hotels"},
+   {name:"Hotel Caribe",stars:4,url:"https://www.portaventuraworld.com/en/hotels"},
+   {name:"Hotel Gold River",stars:4,url:"https://www.portaventuraworld.com/en/hotels"},
+   {name:"Hotel El Paso",stars:4,url:"https://www.portaventuraworld.com/en/hotels"},
+   {name:"Colorado Creek",stars:4,url:"https://www.portaventuraworld.com/en/hotels"}
+  ],
+  note:"Hébergements officiels du complexe PortAventura World."
+ },
+ "park-nigloland":{
+  title:"HÔTEL DE NIGLOLAND",
+  hotels:[
+   {name:"Hôtel des Pirates",stars:4,url:"https://www.nigloland.fr/hotel-des-pirates"}
+  ],
+  note:"Hôtel situé à proximité du parc."
+ },
+ "park-walibi":{
+  title:"HÔTELS PARTENAIRES DE WALIBI",
+  hotels:[
+   {name:"Domaine du Manoir",stars:5,url:"https://www.walibi.fr/"},
+   {name:"Domaine de Dolomieu",stars:4,url:"https://www.walibi.fr/"},
+   {name:"Hôtel Les Bergeronnettes",stars:3,url:"https://www.walibi.fr/"},
+   {name:"Hôtel Le Belmont",stars:3,url:"https://www.walibi.fr/"},
+   {name:"Auberge des Avenières",stars:1,url:"https://www.walibi.fr/"}
+  ],
+  note:"Walibi Rhône-Alpes propose des hébergements partenaires. Le lien conduit au site officiel du parc."
+ }
+};
+
+const waterParkHotelLinks={
+ "water-aquascope":"park-futuroscope",
+ "water-rulantica":"park-europa",
+ "water-caribe":"park-portaventura"
+};
+
+function renderParkHotels(place){
+ const hotelKey=waterParkHotelLinks[place.id]||place.id;
+ const data=parkHotels[hotelKey];
+ if(!data)return `
+  <div class="hotel-list">
+   <h4>🏨 HÉBERGEMENTS À PROXIMITÉ</h4>
+   <p class="hotel-note">La liste des hôtels étoilés de ce parc n'est pas encore référencée dans OUT-FUN.</p>
+  </div>`;
+ return `
+  <div class="hotel-list">
+   <h4>🏨 ${escapeHTML(data.title)}</h4>
+   ${data.hotels.map(hotel=>`
+    <a class="hotel-card" href="${escapeHTML(hotel.url)}" target="_blank" rel="noopener">
+     <span>
+      <span class="hotel-name">${escapeHTML(hotel.name)}</span>
+      <span class="hotel-stars">${"★".repeat(hotel.stars)}${"☆".repeat(5-hotel.stars)}</span>
+     </span>
+     <span class="hotel-grade">${hotel.stars} étoile${hotel.stars>1?"s":""}</span>
+     <span class="hotel-arrow">›</span>
+    </a>
+   `).join("")}
+   <p class="hotel-note">${escapeHTML(data.note||"Clique sur un hôtel pour consulter sa page officielle.")}</p>
+  </div>`;
+}
+
 const majorZoos=[
  {id:"zoo-beauval",name:"ZooParc de Beauval",city:"Saint-Aignan",country:"France",lat:47.249,lon:1.354,website:"https://www.zoobeauval.com/"},
  {id:"zoo-fleche",name:"Zoo de La Flèche",city:"La Flèche",country:"France",lat:47.697,lon:-0.075,website:"https://www.zoo-la-fleche.com/"},
@@ -281,6 +407,7 @@ const majorZoos=[
  {id:"zoo-african-safari",name:"African Safari",city:"Plaisance-du-Touch",country:"France",lat:43.565,lon:1.280,website:"https://www.africansafari.com/"},
  {id:"zoo-pyrenees",name:"Parc animalier des Pyrénées",city:"Argelès-Gazost",country:"France",lat:42.999,lon:-0.101,website:"https://www.parc-animalier-pyrenees.com/"}
 ];
+
 const manualPlaces=[
  {id:"manual-b29",name:"B29 Bowling – Laser Game",city:"Saint-Jory",address:"1 rue des Festivités, 31790 Saint-Jory, France",phone:"",website:"https://www.b29toulouse.fr/",booking:"https://www.b29toulouse.fr/contact/",activities:"Bowling • Laser game • Quiz Room • Trampoline • Billard • Jeux d’arcade",categories:["bowling","multi"]},
  {id:"manual-square",name:"Square Games",city:"Blagnac",address:"2 rue Louis Blériot, 31700 Blagnac, France",phone:"",website:"https://square.games/",booking:"https://square.games/",activities:"BattleKart • EVA réalité virtuelle • Bomb Squad • EVA Darts • Box consoles",categories:["multi","karting","loisirs"]},
@@ -291,8 +418,11 @@ const manualPlaces=[
  {id:"manual-dreamaway",name:"DreamAway VR Toulouse",city:"Toulouse",address:"23 rue d’Astorg, 31000 Toulouse, France",phone:"",website:"",booking:"",activities:"Réalité virtuelle • Expériences immersives en équipe",categories:["loisirs","multi"]},
  {id:"manual-eva-montaudran",name:"EVA Toulouse Montaudran",city:"Toulouse",address:"9 avenue de la Marcaissonne, 31400 Toulouse, France",phone:"",website:"",booking:"",activities:"Arène de réalité virtuelle • Jeux en équipe",categories:["loisirs","multi"]}
 ];
+
 let selectedCategory=null,userLat=null,userLon=null,currentPlaces=[];
+
 function setStatus(message){document.getElementById("status").textContent=message}
+
 function chooseCategory(cat,button){
  selectedCategory=cat;
  document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
@@ -310,6 +440,7 @@ function chooseCategory(cat,button){
   }else setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
  }
 }
+
 function locateMe(){
  if(!navigator.geolocation){setStatus("La géolocalisation n'est pas disponible.");return}
  setStatus("Recherche de ta position...");
@@ -323,12 +454,14 @@ function locateMe(){
   searchPlaces();
  },()=>setStatus("Position non disponible. Autorise la localisation dans les réglages de Safari."),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
+
 function distanceKm(lat1,lon1,lat2,lon2){
  const R=6371,rad=x=>x*Math.PI/180;
  const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
  const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
+
 function getManualPlaces(cat){
  if(cat==="concert")return majorConcertHalls.map(p=>({...p,manual:true,featuredConcert:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Grande salle de spectacle • Concerts • Événements"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  if(cat==="zoo")return majorZoos.map(p=>({...p,manual:true,featuredZoo:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Zoo • Parc animalier • Visites et découverte des animaux"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
@@ -336,7 +469,9 @@ function getManualPlaces(cat){
  if(cat==="parcs-aquatiques")return waterParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"aquatique",distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  return manualPlaces.filter(p=>p.categories.includes(cat)).map(p=>({...p,manual:true,distance:null}));
 }
+
 function normalizeName(value){return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+
 async function runUniversalSearch(){
  const input=document.getElementById("universalSearch");
  const term=input.value.trim();
@@ -401,6 +536,7 @@ async function runUniversalSearch(){
  currentPlaces=places;renderPlaces(currentPlaces);
  setStatus(!data?"Recherche momentanément indisponible. Réessaie dans quelques instants.":places.length+" résultat(s) trouvé(s) pour « "+term+" » dans un rayon de "+radius+" km.");
 }
+
 async function searchPlaces(){
  if(!selectedCategory||userLat===null)return;
  const radius=Number(document.getElementById("radius").value);
@@ -436,6 +572,7 @@ async function searchPlaces(){
  else if(selectedCategory==="supermarches")setStatus(data?nearby.length+" magasin(s) trouvé(s) dans un rayon de "+radius+" km. Les enseignes dépendent des données cartographiques disponibles.":"Recherche des supermarchés momentanément indisponible. Réessaie.");
  else setStatus(data?nearby.length+" établissement(s) trouvé(s), plus "+missingManual.length+" fiche(s) permanente(s).":"Recherche automatique indisponible. Les fiches permanentes restent affichées.");
 }
+
 function escapeHTML(value){return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function validURL(value){
  if(!value)return "";
@@ -443,6 +580,7 @@ function validURL(value){
  try{return new URL(url).href}catch(e){return ""}
 }
 function googleSearchUrl(text){return "https://www.google.com/search?q="+encodeURIComponent(text)}
+
 function renderPlaces(places){
  const results=document.getElementById("results");
  if(!places.length){results.innerHTML='<div class="empty">Aucun établissement trouvé dans cette recherche.</div>';return}
@@ -460,9 +598,6 @@ function renderPlaces(places){
   const mapUrl=permanentVenue?`https://www.google.com/maps/search/?api=1&query=${destination}`:`https://www.google.com/maps/dir/?api=1&destination=${destination}`;
   const wazeUrl=permanentVenue||manual?`https://waze.com/ul?q=${destination}&navigate=yes`:`https://waze.com/ul?ll=${place.lat}%2C${place.lon}&navigate=yes`;
   const reviewUrl=googleSearchUrl(name+" avis photos");
-  /* Recherche d'hôtels propre à chaque parc */
-  const parkHotelsUrl=googleSearchUrl("hôtels près de "+name+" "+place.city+" "+place.country);
-  const programUrlHotels=googleSearchUrl("hôtels officiels et hôtels à proximité de "+name+" "+place.city);
   let programLabel="",programUrl="";
   if(selectedCategory==="cinema"){programLabel="🎬 FILMS & SÉANCES";programUrl=website||googleSearchUrl(name+" films séances")}
   if(selectedCategory==="theatre"){programLabel="🎭 PROGRAMME";programUrl=website||googleSearchUrl(name+" programme")}
@@ -494,23 +629,24 @@ function renderPlaces(places){
     ${phoneLink?`<a href="${escapeHTML(phoneLink)}">☎️ APPELER</a>`:""}
     ${featured?`
     <a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">🎟️ BILLETTERIE & TARIFS</a>
-    <a href="${escapeHTML(parkHotelsUrl)}" target="_blank" rel="noopener">🏨 HÔTELS À PROXIMITÉ</a>
-    <a href="${escapeHTML(programUrlHotels)}" target="_blank" rel="noopener">🏨 HÔTELS OFFICIELS & PARTENAIRES</a>
     `:`<a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>`}
     ${programLabel&&!featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${programLabel}</a>`:""}
     <a class="secondary" href="${mapUrl}" target="_blank" rel="noopener">📍 GOOGLE MAPS</a>
     <a class="secondary" href="${wazeUrl}" target="_blank" rel="noopener">🚘 WAZE</a>
     <a class="secondary" href="${reviewUrl}" target="_blank" rel="noopener">⭐ AVIS & PHOTOS</a>
    </div>
+   ${featured?renderParkHotels(place):""}
    ${!website?'<p class="small">Site internet non renseigné. Le bouton Réserver / Infos permet de rechercher les informations de cet établissement.</p>':""}
   </article>`;
  }).join("");
  filterResults();
 }
+
 function filterResults(){
  const term=document.getElementById("filter").value.toLowerCase().trim();
  document.querySelectorAll(".place").forEach(card=>card.classList.toggle("hidden",!card.textContent.toLowerCase().includes(term)));
 }
+
 document.getElementById("radius").addEventListener("change",()=>{
  if(selectedCategory&&userLat!==null)searchPlaces();
  else if(document.getElementById("universalSearch").value.trim()&&userLat!==null)runUniversalSearch();
