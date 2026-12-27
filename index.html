@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -65,8 +64,8 @@ button,select,input{font:inherit}
 .category[data-cat="centres-commerciaux"]{background-image:url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=700')}
 .category[data-cat="hotels"]{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700')}
 .category[data-cat="supermarches"]{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=700')}
+.category[data-cat="ski"]{background-image:url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=700')}
 
-/* ANIMATIONS DES RUBRIQUES */
 .motion{position:absolute;top:7px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;pointer-events:none;font-style:normal}
 .motion span{display:inline-block;filter:drop-shadow(0 3px 4px #000)}
 .cutlery{gap:13px;font-size:35px}
@@ -133,6 +132,9 @@ button,select,input{font:inherit}
 .water-motion .splash{animation:splashMove 1.1s ease-in-out infinite}
 @keyframes slideMove{0%,100%{transform:translateY(2px) rotate(-8deg)}50%{transform:translateY(-5px) rotate(8deg)}}
 @keyframes splashMove{0%,100%{transform:translateY(4px) scale(.9)}50%{transform:translateY(-5px) scale(1.15)}}
+.ski-motion{font-size:38px}
+.ski-motion span{animation:skiMove 2.4s ease-in-out infinite}
+@keyframes skiMove{0%,100%{transform:translateX(-10px) rotate(-8deg)}50%{transform:translateX(10px) rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.motion span,.popcorn-grain{animation:none!important}}
 
 .status{color:#e5c986;font-size:13px;line-height:1.5;margin-top:12px}
@@ -179,7 +181,7 @@ button,select,input{font:inherit}
   </select>
  </div>
  <div class="universal-search">
-  <input id="universalSearch" type="search" placeholder="🔎 Restaurant, cinéma, bowling, supermarché...">
+  <input id="universalSearch" type="search" placeholder="🔎 Restaurant, cinéma, bowling, station de ski...">
   <button class="gold-btn" onclick="runUniversalSearch()">RECHERCHER</button>
  </div>
  <input class="search" id="filter" placeholder="🔎 Filtrer les établissements affichés..." oninput="filterResults()">
@@ -204,6 +206,7 @@ button,select,input{font:inherit}
   <button class="category" data-cat="grands-parcs" onclick="chooseCategory('grands-parcs',this)"><span class="motion wheel-motion"><span>🎡</span></span><span class="emoji">🎢</span><strong>GRANDS PARCS D'ATTRACTIONS</strong></button>
   <button class="category" data-cat="parcs-aquatiques" onclick="chooseCategory('parcs-aquatiques',this)"><span class="motion water-motion"><span class="slide">🛝</span><span class="splash">💦</span></span><span class="emoji">🏝️</span><strong>PARCS AQUATIQUES</strong></button>
   <button class="category" data-cat="centres-commerciaux" onclick="chooseCategory('centres-commerciaux',this)"><span class="emoji">🛍️</span><strong>CENTRES COMMERCIAUX</strong></button>
+  <button class="category" data-cat="ski" onclick="chooseCategory('ski',this)"><span class="motion ski-motion"><span>⛷️</span></span><span class="emoji">🏔️</span><strong>STATIONS DE SKI</strong></button>
   <button class="category" data-cat="hotels" onclick="chooseCategory('hotels',this)"><span class="emoji">🏨</span><strong>HÔTELS</strong></button>
   <button class="category" data-cat="supermarches" onclick="chooseCategory('supermarches',this)"><span class="emoji">🛒</span><strong>SUPERMARCHÉS</strong></button>
  </div>
@@ -232,6 +235,7 @@ const categories={
  "grands-parcs":{title:"GRANDS PARCS D'ATTRACTIONS",query:['["tourism"="theme_park"]','["leisure"="theme_park"]']},
  "parcs-aquatiques":{title:"PARCS AQUATIQUES",query:['["leisure"="water_park"]','["tourism"="water_park"]']},
  "centres-commerciaux":{title:"CENTRES COMMERCIAUX",query:[]},
+ ski:{title:"STATIONS DE SKI",query:[]},
  hotels:{title:"HÔTELS",query:['["tourism"~"^(hotel|motel|hostel|guest_house)$"]']},
  supermarches:{title:"SUPERMARCHÉS",query:['["shop"="supermarket"]','["shop"="convenience"]','["brand"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]','["name"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]','["operator"~"Intermarché|Intermarche|Carrefour|Lidl|E.Leclerc|Leclerc|Auchan",i]']}
 };
@@ -280,7 +284,6 @@ const waterParks=[
  {id:"water-center-villages",name:"Aqua Mundo – Villages Nature Paris",city:"Villeneuve-le-Comte",country:"France",lat:48.84,lon:2.83,website:"https://www.centerparcs.fr/",activities:"Espace aquatique couvert • Piscines • Jeux d'eau"}
 ];
 
-/* GRANDS CENTRES COMMERCIAUX FRANCE ET EUROPE */
 const majorShoppingCenters=[
  {id:"mall-fenouillet",name:"La Galerie Espaces Fenouillet",city:"Fenouillet",country:"France",lat:43.681,lon:1.393,website:"https://www.la-galerie.com/espaces-fenouillet"},
  {id:"mall-blagnac",name:"Centre Commercial Blagnac",city:"Blagnac",country:"France",lat:43.635,lon:1.379,website:"https://www.centre-commercial.fr/blagnac/"},
@@ -318,6 +321,36 @@ const majorShoppingCenters=[
  {id:"mall-vasco",name:"Centro Vasco da Gama",city:"Lisbonne",country:"Portugal",lat:38.768,lon:-9.096,website:"https://www.centrovascodagama.pt/"},
  {id:"mall-arkadia",name:"Westfield Arkadia",city:"Varsovie",country:"Pologne",lat:52.257,lon:20.984,website:"https://www.westfield.com/poland/arkadia"},
  {id:"mall-chodov",name:"Westfield Chodov",city:"Prague",country:"République tchèque",lat:50.031,lon:14.491,website:"https://www.westfield.com/czech-republic/chodov"}
+];
+
+/* STATIONS DE SKI : PYRÉNÉES ET ALPES */
+const majorSkiResorts=[
+ {id:"ski-ax",name:"Ax 3 Domaines",city:"Ax-les-Thermes",country:"France",lat:42.700,lon:1.815,website:"https://www.ax.ski/",priceUrl:"https://www.ax.ski/"},
+ {id:"ski-luchon",name:"Luchon-Superbagnères",city:"Bagnères-de-Luchon",country:"France",lat:42.769,lon:0.575,website:"https://www.haute-garonne-montagne.com/",priceUrl:"https://www.haute-garonne-montagne.com/"},
+ {id:"ski-peyragudes",name:"Peyragudes",city:"Germ – Peyresourde",country:"France",lat:42.790,lon:0.450,website:"https://www.peyragudes.com/",priceUrl:"https://www.n-py.com/fr/peyragudes/forfaits-ski"},
+ {id:"ski-saintlary",name:"Saint-Lary-Soulan",city:"Saint-Lary-Soulan",country:"France",lat:42.817,lon:0.320,website:"https://www.saintlary.com/",priceUrl:"https://www.saintlary.com/"},
+ {id:"ski-piau",name:"Piau-Engaly",city:"Aragnouet",country:"France",lat:42.785,lon:0.160,website:"https://www.piau-engaly.com/",priceUrl:"https://www.n-py.com/fr/piau-engaly/forfaits-ski"},
+ {id:"ski-tourmalet",name:"Grand Tourmalet – La Mongie / Barèges",city:"Bagnères-de-Bigorre",country:"France",lat:42.910,lon:0.180,website:"https://www.n-py.com/fr/grand-tourmalet",priceUrl:"https://www.n-py.com/fr/grand-tourmalet/forfaits-ski"},
+ {id:"ski-cauterets",name:"Cauterets – Cirque du Lys",city:"Cauterets",country:"France",lat:42.880,lon:-0.110,website:"https://www.cauterets.com/",priceUrl:"https://www.cauterets.com/"},
+ {id:"ski-gavarnie",name:"Gavarnie-Gèdre",city:"Gavarnie-Gèdre",country:"France",lat:42.740,lon:-0.010,website:"https://www.ski-gavarnie.com/",priceUrl:"https://www.ski-gavarnie.com/"},
+ {id:"ski-luz",name:"Luz-Ardiden",city:"Luz-Saint-Sauveur",country:"France",lat:42.870,lon:-0.040,website:"https://www.luz.org/",priceUrl:"https://www.luz.org/"},
+ {id:"ski-guzet",name:"Guzet",city:"Ustou",country:"France",lat:42.790,lon:1.260,website:"https://www.ski-guzet.com/",priceUrl:"https://www.ski-guzet.com/"},
+ {id:"ski-mourtis",name:"Le Mourtis",city:"Boutx",country:"France",lat:42.920,lon:0.770,website:"https://www.haute-garonne-montagne.com/",priceUrl:"https://www.haute-garonne-montagne.com/"},
+ {id:"ski-val-louron",name:"Val Louron",city:"Val Louron",country:"France",lat:42.790,lon:0.410,website:"https://www.val-louron-ski.com/",priceUrl:"https://www.val-louron-ski.com/"},
+ {id:"ski-fontromeu",name:"Font-Romeu Pyrénées 2000",city:"Font-Romeu",country:"France",lat:42.505,lon:2.035,website:"https://www.altiservice.com/",priceUrl:"https://www.altiservice.com/"},
+ {id:"ski-angles",name:"Les Angles",city:"Les Angles",country:"France",lat:42.575,lon:2.075,website:"https://www.lesangles.com/",priceUrl:"https://forfait-ski.lesangles.com/fr/tarifs-billetterie-hiver"},
+ {id:"ski-formigueres",name:"Formiguères",city:"Formiguères",country:"France",lat:42.615,lon:2.105,website:"https://www.formigueres.fr/",priceUrl:"https://www.formigueres.fr/"},
+ {id:"ski-porte",name:"Porté-Puymorens",city:"Porté-Puymorens",country:"France",lat:42.555,lon:1.830,website:"https://www.porte-puymorens.net/",priceUrl:"https://www.porte-puymorens.net/"},
+ {id:"ski-monts-olmes",name:"Les Monts d'Olmes",city:"Montferrier",country:"France",lat:42.820,lon:1.740,website:"https://www.montsdolmes.com/",priceUrl:"https://www.montsdolmes.com/"},
+ {id:"ski-gourette",name:"Gourette",city:"Eaux-Bonnes",country:"France",lat:42.955,lon:-0.330,website:"https://www.n-py.com/fr/gourette",priceUrl:"https://www.n-py.com/fr/gourette/forfaits-ski"},
+ {id:"ski-pierre",name:"La Pierre Saint-Martin",city:"Arette",country:"France",lat:42.970,lon:-0.750,website:"https://www.n-py.com/fr/la-pierre-saint-martin",priceUrl:"https://www.n-py.com/fr/la-pierre-saint-martin/forfaits-ski"},
+ {id:"ski-chamonix",name:"Chamonix Mont-Blanc",city:"Chamonix",country:"France",lat:45.923,lon:6.870,website:"https://www.chamonix.com/",priceUrl:"https://www.chamonix.com/"},
+ {id:"ski-troisvallees",name:"Les 3 Vallées",city:"Courchevel – Méribel – Val Thorens",country:"France",lat:45.390,lon:6.570,website:"https://www.les3vallees.com/",priceUrl:"https://www.les3vallees.com/"},
+ {id:"ski-tignes",name:"Tignes – Val d'Isère",city:"Tignes",country:"France",lat:45.468,lon:6.907,website:"https://www.tignes.net/",priceUrl:"https://www.tignes.net/"},
+ {id:"ski-alpe",name:"Alpe d'Huez",city:"Huez",country:"France",lat:45.092,lon:6.070,website:"https://www.alpedhuez.com/",priceUrl:"https://www.alpedhuez.com/"},
+ {id:"ski-arcs",name:"Les Arcs",city:"Bourg-Saint-Maurice",country:"France",lat:45.572,lon:6.827,website:"https://www.lesarcs.com/",priceUrl:"https://www.lesarcs.com/"},
+ {id:"ski-avoriaz",name:"Avoriaz 1800",city:"Morzine",country:"France",lat:46.192,lon:6.774,website:"https://www.avoriaz.com/",priceUrl:"https://www.avoriaz.com/"},
+ {id:"ski-grandvalira",name:"Grandvalira",city:"Andorre",country:"Andorre",lat:42.540,lon:1.735,website:"https://www.grandvalira.com/",priceUrl:"https://www.grandvalira.com/"}
 ];
 
 /* HÔTELS ET CLASSEMENTS DES GRANDS PARCS */
@@ -423,15 +456,16 @@ function chooseCategory(cat,button){
  else{
   currentPlaces=getManualPlaces(cat);
   renderPlaces(currentPlaces);
-  if(["zoo","grands-parcs","parcs-aquatiques","concert","centres-commerciaux"].includes(cat)){
+  if(["zoo","grands-parcs","parcs-aquatiques","concert","centres-commerciaux","ski"].includes(cat)){
    const labels={
     zoo:"Les grands zoos sont affichés.",
     "grands-parcs":"Les grands parcs sont affichés.",
     "parcs-aquatiques":"Les parcs aquatiques sont affichés.",
     concert:"Les grandes salles de concert sont affichées.",
-    "centres-commerciaux":"Les centres commerciaux référencés sont affichés."
+    "centres-commerciaux":"Les centres commerciaux référencés sont affichés.",
+    ski:"Les stations de ski des Pyrénées et des Alpes sont affichées."
    };
-   setStatus(labels[cat]+" Active le GPS pour calculer les kilomètres depuis ta position.");
+   setStatus(labels[cat]+" Active le GPS pour les classer par distance depuis ta position.");
   }else setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
  }
 }
@@ -459,6 +493,7 @@ function distanceKm(lat1,lon1,lat2,lon2){
 
 function getManualPlaces(cat){
  if(cat==="centres-commerciaux")return majorShoppingCenters.map(p=>({...p,manual:true,featuredMall:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Grand centre commercial • Boutiques • Restaurants • Services"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
+ if(cat==="ski")return majorSkiResorts.map(p=>({...p,manual:true,featuredSki:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Ski alpin • Forfaits • Hébergements à proximité"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  if(cat==="concert")return majorConcertHalls.map(p=>({...p,manual:true,featuredConcert:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Grande salle de spectacle • Concerts • Événements"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  if(cat==="zoo")return majorZoos.map(p=>({...p,manual:true,featuredZoo:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Zoo • Parc animalier • Visites et découverte des animaux"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  if(cat==="grands-parcs")return majorParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"attractions",distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Parc d'attractions • Site officiel • Billetterie et tarifs"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
@@ -489,6 +524,7 @@ async function runUniversalSearch(){
   "grands-parcs":["parc attraction","parc d'attraction","parc d attractions","disneyland","europa-park","futuroscope","astérix"],
   "parcs-aquatiques":["parc aquatique","parcs aquatiques","aquapark","aqualand","aquascope"],
   "centres-commerciaux":["centre commercial","centres commerciaux","galerie marchande","centre shopping","mall"],
+  ski:["station de ski","stations de ski","ski","station ski","station de montagne","domaine skiable","forfait ski","stations ski"],
   hotels:["hotel","hôtel","hotels","hôtels","hébergement"],
   supermarches:["supermarché","supermarchés","supermarche","supermarches","intermarché","intermarche","carrefour","lidl","e.leclerc","leclerc","auchan"]
  };
@@ -502,10 +538,10 @@ async function runUniversalSearch(){
  document.getElementById("filter").value="";
  if(matchedCategory){
   document.getElementById("resultTitle").textContent=categories[matchedCategory].title;
-  if(matchedCategory==="centres-commerciaux"&&userLat===null){
+  if(["centres-commerciaux","ski"].includes(matchedCategory)&&userLat===null){
    currentPlaces=getManualPlaces(matchedCategory);
    renderPlaces(currentPlaces);
-   setStatus("Les grands centres commerciaux de France et d'Europe sont affichés. Active le GPS pour les classer par distance depuis ta position.");
+   setStatus(matchedCategory==="ski"?"Les stations des Pyrénées et des Alpes sont affichées. Active le GPS pour les classer par distance.":"Les grands centres commerciaux de France et d'Europe sont affichés. Active le GPS pour les classer par distance depuis ta position.");
   }else if(userLat===null){
    setStatus("Activation du GPS nécessaire pour chercher "+term+" autour de toi...");
    locateMe();
@@ -543,12 +579,10 @@ async function searchPlaces(){
  if(!selectedCategory||userLat===null)return;
  const radius=Number(document.getElementById("radius").value);
 
- /* Les centres commerciaux sont une sélection permanente de lieux nommés.
-    Ils restent visibles sans dépendre des données cartographiques locales. */
- if(selectedCategory==="centres-commerciaux"){
-  currentPlaces=getManualPlaces("centres-commerciaux");
+ if(selectedCategory==="centres-commerciaux"||selectedCategory==="ski"){
+  currentPlaces=getManualPlaces(selectedCategory);
   renderPlaces(currentPlaces);
-  setStatus("Les centres commerciaux référencés sont classés par distance depuis ta position GPS.");
+  setStatus(selectedCategory==="ski"?"Les stations de ski sont classées par distance depuis ta position GPS.":"Les centres commerciaux référencés sont classés par distance depuis ta position GPS.");
   return;
  }
 
@@ -592,15 +626,16 @@ function validURL(value){
  try{return new URL(url).href}catch(e){return ""}
 }
 function googleSearchUrl(text){return "https://www.google.com/search?q="+encodeURIComponent(text)}
+function googleMapsSearchUrl(text){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(text)}
 
 function renderPlaces(places){
  const results=document.getElementById("results");
  if(!places.length){results.innerHTML='<div class="empty">Aucun établissement trouvé dans cette recherche.</div>';return}
  results.innerHTML=places.map(place=>{
   const manual=place.manual===true,t=place.tags||{},name=place.name;
-  const featured=place.featuredPark===true,concertVenue=place.featuredConcert===true,featuredZoo=place.featuredZoo===true,featuredMall=place.featuredMall===true;
+  const featured=place.featuredPark===true,concertVenue=place.featuredConcert===true,featuredZoo=place.featuredZoo===true,featuredMall=place.featuredMall===true,featuredSki=place.featuredSki===true;
   const water=featured&&place.parkType==="aquatique";
-  const permanentVenue=featured||concertVenue||featuredZoo||featuredMall;
+  const permanentVenue=featured||concertVenue||featuredZoo||featuredMall||featuredSki;
   const address=permanentVenue?place.city+", "+place.country:manual?place.address:[t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]].filter(Boolean).join(" ");
   const website=manual?validURL(place.website):validURL(t.website||t["contact:website"]||t.url);
   const phone=manual?place.phone:(t.phone||t["contact:phone"]||"");
@@ -619,17 +654,19 @@ function renderPlaces(places){
   if(featured){programLabel=water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS";programUrl=website||googleSearchUrl(name+" billets tarifs officiels")}
   if(selectedCategory==="hotels"){programLabel="🏨 RÉSERVATION & DISPONIBILITÉS";programUrl=website||googleSearchUrl(name+" hôtel réservation")}
   if(selectedCategory==="centres-commerciaux"){programLabel="🛍️ BOUTIQUES & INFORMATIONS";programUrl=website||googleSearchUrl(name+" boutiques horaires")}
+  if(selectedCategory==="ski"){programLabel="🎿 FORFAITS & TARIFS";programUrl=validURL(place.priceUrl)||website||googleSearchUrl(name+" forfaits ski tarifs")}
   if(selectedCategory==="supermarches"){programLabel="🛒 MAGASIN & HORAIRES";programUrl=website||googleSearchUrl(name+" horaires magasin")}
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
   let distanceText;
-  if(featured||concertVenue||featuredZoo||featuredMall)distanceText=place.distance!==null&&place.distance!==undefined?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)":"Active le GPS pour calculer la distance";
+  if(featured||concertVenue||featuredZoo||featuredMall||featuredSki)distanceText=place.distance!==null&&place.distance!==undefined?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)":"Active le GPS pour calculer la distance";
   else if(manual)distanceText="Fiche permanente – "+escapeHTML(place.city);
   else distanceText=place.distance.toFixed(1)+" km de ta position";
   const brandInfo=selectedCategory==="supermarches"?`<p>🏷️ Enseigne : ${escapeHTML(t.brand||t.operator||name)}</p>`:"";
+  const nearbyHotelsUrl=googleMapsSearchUrl("hôtels près de "+name+" "+place.city);
   return `<article class="place">
-   ${manual?'<span class="permanent">♛ '+(featuredZoo?"GRAND ZOO RÉFÉRENCÉ":featured?(water?"PARC AQUATIQUE RÉFÉRENCÉ":"GRAND PARC RÉFÉRENCÉ"):concertVenue?"GRANDE SALLE RÉFÉRENCÉE":featuredMall?"GRAND CENTRE COMMERCIAL RÉFÉRENCÉ":"FICHE PERMANENTE OUT-FUN")+'</span>':""}
-   <h3>${featuredMall?"🛍️ ":featuredZoo?"🦁 ":featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":selectedCategory==="supermarches"?"🛒 ":""}${escapeHTML(name)}</h3>
+   ${manual?'<span class="permanent">♛ '+(featuredSki?"STATION DE SKI RÉFÉRENCÉE":featuredZoo?"GRAND ZOO RÉFÉRENCÉ":featured?(water?"PARC AQUATIQUE RÉFÉRENCÉ":"GRAND PARC RÉFÉRENCÉ"):concertVenue?"GRANDE SALLE RÉFÉRENCÉE":featuredMall?"GRAND CENTRE COMMERCIAL RÉFÉRENCÉ":"FICHE PERMANENTE OUT-FUN")+'</span>':""}
+   <h3>${featuredSki?"⛷️ ":featuredMall?"🛍️ ":featuredZoo?"🦁 ":featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":selectedCategory==="supermarches"?"🛒 ":""}${escapeHTML(name)}</h3>
    <p>📍 ${escapeHTML(address||"Adresse non renseignée dans OpenStreetMap")}</p>
    <p>📏 ${distanceText}</p>
    ${brandInfo}
@@ -639,8 +676,9 @@ function renderPlaces(places){
    <div class="actions">
     ${website?`<a href="${escapeHTML(website)}" target="_blank" rel="noopener">🌐 SITE OFFICIEL</a>`:""}
     ${phoneLink?`<a href="${escapeHTML(phoneLink)}">☎️ APPELER</a>`:""}
-    ${featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">🎟️ BILLETTERIE & TARIFS</a>`:`<a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>`}
-    ${programLabel&&!featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${programLabel}</a>`:""}
+    ${featuredSki?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">🎿 FORFAITS & TARIFS</a>`:featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">🎟️ BILLETTERIE & TARIFS</a>`:`<a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>`}
+    ${programLabel&&!featured&&!featuredSki?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${programLabel}</a>`:""}
+    ${featuredSki?`<a href="${escapeHTML(nearbyHotelsUrl)}" target="_blank" rel="noopener">🏨 HÔTELS À PROXIMITÉ</a>`:""}
     <a class="secondary" href="${mapUrl}" target="_blank" rel="noopener">📍 GOOGLE MAPS</a>
     <a class="secondary" href="${wazeUrl}" target="_blank" rel="noopener">🚘 WAZE</a>
     <a class="secondary" href="${reviewUrl}" target="_blank" rel="noopener">⭐ AVIS & PHOTOS</a>
