@@ -193,6 +193,25 @@ const waterParks=[
  {id:"water-center-villages",name:"Aqua Mundo – Villages Nature Paris",city:"Villeneuve-le-Comte",country:"France",lat:48.84,lon:2.83,website:"https://www.centerparcs.fr/",activities:"Espace aquatique couvert • Piscines • Jeux d'eau"}
 ];
 
+/* GRANDS ZOOS ET PARCS ANIMALIERS – VISIBLES SANS GPS */
+const majorZoos=[
+ {id:"zoo-beauval",name:"ZooParc de Beauval",city:"Saint-Aignan",country:"France",lat:47.249,lon:1.354,website:"https://www.zoobeauval.com/"},
+ {id:"zoo-fleche",name:"Zoo de La Flèche",city:"La Flèche",country:"France",lat:47.697,lon:-0.075,website:"https://www.zoo-la-fleche.com/"},
+ {id:"zoo-palmyre",name:"Zoo de La Palmyre",city:"Les Mathes",country:"France",lat:45.689,lon:-1.177,website:"https://www.zoo-palmyre.fr/"},
+ {id:"zoo-thoiry",name:"ZooSafari de Thoiry",city:"Thoiry",country:"France",lat:48.865,lon:1.797,website:"https://www.thoiry.net/"},
+ {id:"zoo-amneville",name:"Zoo d'Amnéville",city:"Amnéville",country:"France",lat:49.245,lon:6.141,website:"https://www.zoo-amneville.com/"},
+ {id:"zoo-peaugres",name:"Safari de Peaugres",city:"Peaugres",country:"France",lat:45.287,lon:4.730,website:"https://www.safari-peaugres.com/"},
+ {id:"zoo-sainte-croix",name:"Parc animalier de Sainte-Croix",city:"Rhodes",country:"France",lat:48.795,lon:6.912,website:"https://www.parcsaintecroix.com/"},
+ {id:"zoo-paris",name:"Parc zoologique de Paris",city:"Paris",country:"France",lat:48.833,lon:2.416,website:"https://www.parczoologiquedeparis.fr/"},
+ {id:"zoo-cerza",name:"CERZA",city:"Hermival-les-Vaux",country:"France",lat:49.162,lon:0.244,website:"https://www.cerza.com/"},
+ {id:"zoo-planete-sauvage",name:"Planète Sauvage",city:"Port-Saint-Père",country:"France",lat:47.116,lon:-1.752,website:"https://www.planetesauvage.com/"},
+ {id:"zoo-bioparc",name:"Bioparc de Doué-la-Fontaine",city:"Doué-en-Anjou",country:"France",lat:47.191,lon:-0.325,website:"https://www.bioparc-zoo.fr/"},
+ {id:"zoo-oiseaux",name:"Parc des Oiseaux",city:"Villars-les-Dombes",country:"France",lat:46.028,lon:5.026,website:"https://www.parcdesoiseaux.com/"},
+ {id:"zoo-sigean",name:"Réserve Africaine de Sigean",city:"Sigean",country:"France",lat:43.055,lon:2.953,website:"https://www.reserveafricainesigean.fr/"},
+ {id:"zoo-african-safari",name:"African Safari",city:"Plaisance-du-Touch",country:"France",lat:43.565,lon:1.280,website:"https://www.africansafari.com/"},
+ {id:"zoo-pyrenees",name:"Parc animalier des Pyrénées",city:"Argelès-Gazost",country:"France",lat:42.999,lon:-0.101,website:"https://www.parc-animalier-pyrenees.com/"}
+];
+
 const manualPlaces=[
  {id:"manual-b29",name:"B29 Bowling – Laser Game",city:"Saint-Jory",address:"1 rue des Festivités, 31790 Saint-Jory, France",phone:"",website:"https://www.b29toulouse.fr/",booking:"https://www.b29toulouse.fr/contact/",activities:"Bowling • Laser game • Quiz Room • Trampoline • Billard • Jeux d’arcade",categories:["bowling","multi"]},
  {id:"manual-square",name:"Square Games",city:"Blagnac",address:"2 rue Louis Blériot, 31700 Blagnac, France",phone:"",website:"https://square.games/",booking:"https://square.games/",activities:"BattleKart • EVA réalité virtuelle • Bomb Squad • EVA Darts • Box consoles",categories:["multi","karting","loisirs"]},
@@ -218,12 +237,14 @@ function chooseCategory(cat,button){
  else{
   currentPlaces=getManualPlaces(cat);
   renderPlaces(currentPlaces);
-  if(cat==="grands-parcs"){
-   setStatus("Les grands parcs sont affichés. Active le GPS pour calculer les kilomètres depuis ta position.");
-  }else if(cat==="parcs-aquatiques"){
-   setStatus("Les parcs aquatiques sont affichés. Active le GPS pour calculer les kilomètres depuis ta position.");
-  }else if(cat==="concert"){
-   setStatus("Les grandes salles de concert sont affichées. Active le GPS pour calculer les kilomètres depuis ta position.");
+  if(["zoo","grands-parcs","parcs-aquatiques","concert"].includes(cat)){
+   const labels={
+    zoo:"Les grands zoos sont affichés.",
+    "grands-parcs":"Les grands parcs sont affichés.",
+    "parcs-aquatiques":"Les parcs aquatiques sont affichés.",
+    concert:"Les grandes salles de concert sont affichées."
+   };
+   setStatus(labels[cat]+" Active le GPS pour calculer les kilomètres depuis ta position.");
   }else{
    setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
   }
@@ -253,6 +274,12 @@ function getManualPlaces(cat){
   return majorConcertHalls.map(p=>({...p,manual:true,featuredConcert:true,
    distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,
    activities:"Grande salle de spectacle • Concerts • Événements"}))
+   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
+ }
+ if(cat==="zoo"){
+  return majorZoos.map(p=>({...p,manual:true,featuredZoo:true,
+   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,
+   activities:"Zoo • Parc animalier • Visites et découverte des animaux"}))
    .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  }
  if(cat==="grands-parcs"){
@@ -311,7 +338,7 @@ async function searchPlaces(){
  );
 
  currentPlaces=[...nearby.sort((a,b)=>a.distance-b.distance),...missingManual];
- if(["concert","grands-parcs","parcs-aquatiques"].includes(selectedCategory)){
+ if(["concert","zoo","grands-parcs","parcs-aquatiques"].includes(selectedCategory)){
   currentPlaces.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  }
  renderPlaces(currentPlaces);
@@ -320,6 +347,8 @@ async function searchPlaces(){
   setStatus("Tous les grands parcs restent affichés, classés par distance depuis ta position GPS.");
  }else if(selectedCategory==="parcs-aquatiques"){
   setStatus("Tous les parcs aquatiques restent affichés, classés par distance depuis ta position GPS.");
+ }else if(selectedCategory==="zoo"){
+  setStatus("Tous les grands zoos restent affichés, classés par distance depuis ta position GPS.");
  }else if(selectedCategory==="concert"){
   setStatus("Toutes les grandes salles de concert restent affichées, classées par distance depuis ta position GPS.");
  }else{
@@ -344,8 +373,9 @@ function renderPlaces(places){
   const manual=place.manual===true,t=place.tags||{},name=place.name;
   const featured=place.featuredPark===true;
   const concertVenue=place.featuredConcert===true;
+  const featuredZoo=place.featuredZoo===true;
   const water=featured&&place.parkType==="aquatique";
-  const permanentVenue=featured||concertVenue;
+  const permanentVenue=featured||concertVenue||featuredZoo;
   const address=permanentVenue
    ?place.city+", "+place.country
    :manual?place.address:[t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]].filter(Boolean).join(" ");
@@ -376,7 +406,7 @@ function renderPlaces(places){
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
   let distanceText;
-  if(featured||concertVenue){
+  if(featured||concertVenue||featuredZoo){
    distanceText=place.distance!==null&&place.distance!==undefined
     ?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)"
     :"Active le GPS pour calculer la distance";
@@ -387,8 +417,8 @@ function renderPlaces(places){
   }
 
   return `<article class="place">
-   ${manual?'<span class="permanent">♛ '+(featured?(water?"PARC AQUATIQUE RÉFÉRENCÉ":"GRAND PARC RÉFÉRENCÉ"):concertVenue?"GRANDE SALLE RÉFÉRENCÉE":"FICHE PERMANENTE OUT-FUN")+'</span>':""}
-   <h3>${featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":""}${escapeHTML(name)}</h3>
+   ${manual?'<span class="permanent">♛ '+(featuredZoo?"GRAND ZOO RÉFÉRENCÉ":featured?(water?"PARC AQUATIQUE RÉFÉRENCÉ":"GRAND PARC RÉFÉRENCÉ"):concertVenue?"GRANDE SALLE RÉFÉRENCÉE":"FICHE PERMANENTE OUT-FUN")+'</span>':""}
+   <h3>${featuredZoo?"🦁 ":featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":""}${escapeHTML(name)}</h3>
    <p>📍 ${escapeHTML(address||"Adresse non renseignée dans OpenStreetMap")}</p>
    <p>📏 ${distanceText}</p>
    ${manual&&place.activities?`<p>🎯 ${escapeHTML(place.activities)}</p>`:""}
