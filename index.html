@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -65,7 +66,6 @@ button,select,input{font:inherit}
 .category[data-cat="hotels"]{background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700')}
 .category[data-cat="supermarches"]{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=700')}
 .category[data-cat="ski"]{background-image:url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=700')}
-
 .motion{position:absolute;top:7px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;pointer-events:none;font-style:normal}
 .motion span{display:inline-block;filter:drop-shadow(0 3px 4px #000)}
 .cutlery{gap:13px;font-size:35px}
@@ -136,14 +136,13 @@ button,select,input{font:inherit}
 .ski-motion span{animation:skiMove 2.4s ease-in-out infinite}
 @keyframes skiMove{0%,100%{transform:translateX(-10px) rotate(-8deg)}50%{transform:translateX(10px) rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.motion span,.popcorn-grain{animation:none!important}}
-
 .status{color:#e5c986;font-size:13px;line-height:1.5;margin-top:12px}
 .results{display:grid;gap:12px}
 .place{border:1px solid #9c793e;border-radius:13px;padding:14px;background:rgba(0,0,0,.88)}
 .place h3{margin:0 0 8px;color:#e5c986;font-size:16px}
 .place p{font-size:13px;line-height:1.5;color:#eee;margin:5px 0}
 .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.actions a{text-decoration:none;color:#111;background:#d8b66d;border-radius:7px;padding:9px 10px;font-size:11px;font-weight:bold}
+.actions a{ text-decoration:none;color:#111;background:#d8b66d;border-radius:7px;padding:9px 10px;font-size:11px;font-weight:bold}
 .actions a.secondary{background:#242424;color:#e8c879;border:1px solid #a98542}
 .hotel-list{margin-top:14px;padding:12px;border:1px solid rgba(216,182,109,.55);border-radius:11px;background:rgba(20,17,11,.9)}
 .hotel-list h4{margin:0 0 10px;color:#e5c986;font-size:13px;letter-spacing:1px}
@@ -154,6 +153,16 @@ button,select,input{font:inherit}
 .hotel-grade{font-size:10px;color:#c9c9c9;white-space:nowrap}
 .hotel-arrow{color:#e5c986;font-size:17px;flex-shrink:0}
 .hotel-note{font-size:11px!important;color:#c8b994!important;margin-top:10px!important;line-height:1.5}
+.ski-hotels{margin-top:14px;padding:12px;border:1px solid rgba(216,182,109,.65);border-radius:11px;background:rgba(20,17,11,.92)}
+.ski-hotels h4{margin:0 0 10px;color:#e5c986;font-size:13px;letter-spacing:1px}
+.ski-hotels-button{width:100%;padding:12px 10px;border:1px solid #d8b66d;border-radius:8px;background:linear-gradient(135deg,#f0d99b,#b58a3d);color:#111;font-weight:bold;font-size:12px;cursor:pointer}
+.ski-hotel-card{margin-top:9px;padding:11px;border:1px solid #59472b;border-radius:8px;background:#111}
+.ski-hotel-card strong{display:block;color:#f0d99b;font-size:13px;margin-bottom:6px}
+.ski-hotel-card p{font-size:11px!important;color:#ddd;margin:4px 0!important}
+.ski-hotel-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.ski-hotel-actions a{display:inline-block;text-decoration:none;color:#111;background:#d8b66d;border-radius:7px;padding:8px 9px;font-size:10px;font-weight:bold}
+.ski-hotel-actions a.secondary{background:#242424;color:#e8c879;border:1px solid #a98542}
+.ski-hotel-note{font-size:11px!important;color:#c8b994!important;line-height:1.5;margin-top:10px!important}
 .empty{text-align:center;color:#ddd;padding:20px;font-size:13px}
 .permanent{display:inline-block;color:#e5c986;border:1px solid #9c793e;border-radius:6px;padding:4px 7px;font-size:10px;letter-spacing:1px;margin-bottom:8px}
 .hidden{display:none!important}
@@ -395,7 +404,6 @@ const parkHotels={
  "park-walibi":{title:"HÔTELS PARTENAIRES DE WALIBI",hotels:[
   {name:"Domaine du Manoir",stars:5,url:"https://www.walibi.fr/"},
   {name:"Domaine de Dolomieu",stars:4,url:"https://www.walibi.fr/"},
-  {name:"Hôtel Les Bergeronnettes",stars:3,url:"https://www.walibi.fr/"},
   {name:"Hôtel Le Belmont",stars:3,url:"https://www.walibi.fr/"},
   {name:"Auberge des Avenières",stars:1,url:"https://www.walibi.fr/"}],
   note:"Walibi Rhône-Alpes propose des hébergements partenaires. Le lien conduit au site officiel du parc."}
@@ -442,6 +450,8 @@ const manualPlaces=[
 ];
 
 let selectedCategory=null,userLat=null,userLon=null,currentPlaces=[];
+const skiHotelCache=new Map();
+const skiHotelLoading=new Set();
 
 function setStatus(message){document.getElementById("status").textContent=message}
 
@@ -478,9 +488,11 @@ function locateMe(){
   if(!selectedCategory){
    if(document.getElementById("universalSearch").value.trim())runUniversalSearch();
    else setStatus("Position trouvée ! Choisis une catégorie ou lance une recherche.");
+   refreshSkiHotelDistances();
    return;
   }
   searchPlaces();
+  refreshSkiHotelDistances();
  },()=>setStatus("Position non disponible. Autorise la localisation dans les réglages de Safari."),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 
@@ -628,6 +640,110 @@ function validURL(value){
 function googleSearchUrl(text){return "https://www.google.com/search?q="+encodeURIComponent(text)}
 function googleMapsSearchUrl(text){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(text)}
 
+/* RECHERCHE DES HÔTELS AUTOUR DES STATIONS DE SKI */
+function skiHotelInfoUrl(hotel,resort){
+ const website=validURL(hotel.tags.website||hotel.tags["contact:website"]||hotel.tags.url);
+ return website||googleSearchUrl(hotel.name+" hôtel "+resort.name+" réservation");
+}
+
+function renderSkiHotelResults(resort,hotels,container){
+ if(!container)return;
+ if(!hotels.length){
+  container.innerHTML=`<p class="ski-hotel-note">Aucun hôtel référencé dans OpenStreetMap autour de ${escapeHTML(resort.name)}. Tu peux élargir la recherche sur Google Maps.</p><div class="ski-hotel-actions"><a href="${escapeHTML(googleMapsSearchUrl("hôtels près de "+resort.name+" "+resort.city))}" target="_blank" rel="noopener">🏨 VOIR LES HÔTELS SUR GOOGLE MAPS</a></div>`;
+  return;
+ }
+ container.innerHTML=hotels.map(hotel=>{
+  const stationDistance=distanceKm(resort.lat,resort.lon,hotel.lat,hotel.lon);
+  const gpsDistance=userLat!==null?distanceKm(userLat,userLon,hotel.lat,hotel.lon):null;
+  const infoUrl=skiHotelInfoUrl(hotel,resort);
+  const directionsOrigin=userLat!==null?`${userLat},${userLon}`:`${resort.lat},${resort.lon}`;
+  const directionsUrl=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(directionsOrigin)}&destination=${encodeURIComponent(hotel.lat+","+hotel.lon)}&travelmode=driving`;
+  const address=[hotel.tags["addr:housenumber"],hotel.tags["addr:street"],hotel.tags["addr:postcode"],hotel.tags["addr:city"]].filter(Boolean).join(" ");
+  return `<div class="ski-hotel-card">
+   <strong>🏨 ${escapeHTML(hotel.name)}</strong>
+   ${address?`<p>📍 ${escapeHTML(address)}</p>`:""}
+   <p>⛷️ Station → hôtel : <b>${stationDistance.toFixed(1)} km</b> à vol d'oiseau</p>
+   <p>📍 Ta position GPS → hôtel : <b>${gpsDistance!==null?gpsDistance.toFixed(1)+" km":"active le GPS pour calculer"}</b>${gpsDistance!==null?" à vol d'oiseau":""}</p>
+   <div class="ski-hotel-actions">
+    <a href="${escapeHTML(infoUrl)}" target="_blank" rel="noopener">🌐 INFOS / RÉSERVATION</a>
+    <a class="secondary" href="${escapeHTML(directionsUrl)}" target="_blank" rel="noopener">🚘 ITINÉRAIRE</a>
+   </div>
+  </div>`;
+ }).join("")+`<p class="ski-hotel-note">Distances indicatives à vol d'oiseau. L'itinéraire Google Maps calcule le trajet routier. Hôtels issus des données OpenStreetMap : la liste peut être incomplète.</p>`;
+}
+
+async function loadSkiHotels(resortId){
+ const resort=majorSkiResorts.find(item=>item.id===resortId);
+ const wrapper=document.getElementById("ski-hotels-"+resortId);
+ if(!resort||!wrapper)return;
+ const output=wrapper.querySelector(".ski-hotels-results");
+ if(!output)return;
+
+ if(skiHotelCache.has(resortId)){
+  renderSkiHotelResults(resort,skiHotelCache.get(resortId),output);
+  return;
+ }
+ if(skiHotelLoading.has(resortId))return;
+
+ skiHotelLoading.add(resortId);
+ output.innerHTML='<div class="empty">Recherche des hôtels autour de la station...</div>';
+
+ const query=`[out:json][timeout:35];(nwr(around:25000,${resort.lat},${resort.lon})["tourism"~"^(hotel|motel|guest_house|hostel|apartment|chalet)$"];);out center tags;`;
+ const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+ let data=null;
+
+ for(const endpoint of endpoints){
+  try{
+   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(query)});
+   if(!response.ok)continue;
+   data=await response.json();
+   break;
+  }catch(error){}
+ }
+
+ skiHotelLoading.delete(resortId);
+
+ if(!data||!Array.isArray(data.elements)){
+  output.innerHTML=`<p class="ski-hotel-note">La recherche automatique est momentanément indisponible.</p><div class="ski-hotel-actions"><a href="${escapeHTML(googleMapsSearchUrl("hôtels près de "+resort.name+" "+resort.city))}" target="_blank" rel="noopener">🏨 RECHERCHER SUR GOOGLE MAPS</a></div>`;
+  return;
+ }
+
+ const hotels=data.elements.map(item=>{
+  const tags=item.tags||{};
+  const lat=item.lat??item.center?.lat;
+  const lon=item.lon??item.center?.lon;
+  if(lat===undefined||lon===undefined)return null;
+  return{
+   id:item.type+"-"+item.id,
+   name:tags.name||tags.brand||tags.operator||"Hébergement sans nom",
+   tags,lat,lon
+  };
+ }).filter(Boolean)
+ .filter((hotel,index,array)=>array.findIndex(other=>other.id===hotel.id)===index)
+ .sort((a,b)=>distanceKm(resort.lat,resort.lon,a.lat,a.lon)-distanceKm(resort.lat,resort.lon,b.lat,b.lon))
+ .slice(0,15);
+
+ skiHotelCache.set(resortId,hotels);
+ renderSkiHotelResults(resort,hotels,output);
+}
+
+function refreshSkiHotelDistances(){
+ majorSkiResorts.forEach(resort=>{
+  const wrapper=document.getElementById("ski-hotels-"+resort.id);
+  if(!wrapper||!skiHotelCache.has(resort.id))return;
+  const output=wrapper.querySelector(".ski-hotels-results");
+  if(output)renderSkiHotelResults(resort,skiHotelCache.get(resort.id),output);
+ });
+}
+
+function renderSkiHotels(place){
+ return `<div class="ski-hotels" id="ski-hotels-${escapeHTML(place.id)}">
+  <h4>🏨 HÔTELS À PROXIMITÉ DE LA STATION</h4>
+  <button class="ski-hotels-button" type="button" onclick="loadSkiHotels('${escapeHTML(place.id)}')">🔎 AFFICHER LES HÔTELS À PROXIMITÉ</button>
+  <div class="ski-hotels-results"></div>
+ </div>`;
+}
+
 function renderPlaces(places){
  const results=document.getElementById("results");
  if(!places.length){results.innerHTML='<div class="empty">Aucun établissement trouvé dans cette recherche.</div>';return}
@@ -678,12 +794,13 @@ function renderPlaces(places){
     ${phoneLink?`<a href="${escapeHTML(phoneLink)}">☎️ APPELER</a>`:""}
     ${featuredSki?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">🎿 FORFAITS & TARIFS</a>`:featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">🎟️ BILLETTERIE & TARIFS</a>`:`<a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>`}
     ${programLabel&&!featured&&!featuredSki?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${programLabel}</a>`:""}
-    ${featuredSki?`<a href="${escapeHTML(nearbyHotelsUrl)}" target="_blank" rel="noopener">🏨 HÔTELS À PROXIMITÉ</a>`:""}
+    ${featuredSki?`<a href="${escapeHTML(nearbyHotelsUrl)}" target="_blank" rel="noopener">🏨 HÔTELS SUR GOOGLE MAPS</a>`:""}
     <a class="secondary" href="${mapUrl}" target="_blank" rel="noopener">📍 GOOGLE MAPS</a>
     <a class="secondary" href="${wazeUrl}" target="_blank" rel="noopener">🚘 WAZE</a>
     <a class="secondary" href="${reviewUrl}" target="_blank" rel="noopener">⭐ AVIS & PHOTOS</a>
    </div>
    ${featured?renderParkHotels(place):""}
+   ${featuredSki?renderSkiHotels(place):""}
    ${!website?'<p class="small">Site internet non renseigné. Le bouton Réserver / Infos permet de rechercher les informations de cet établissement.</p>':""}
   </article>`;
  }).join("");
