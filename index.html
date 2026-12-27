@@ -62,7 +62,6 @@ button,select,input{font:inherit}
 .category .emoji{font-size:27px;margin-bottom:3px;filter:drop-shadow(0 2px 4px #000)}
 .category.active{border:2px solid #f0d99b;box-shadow:0 0 16px #d8b66d88,inset 0 0 25px #0008}
 .category.active::before{background:linear-gradient(0deg,rgba(130,91,28,.65),rgba(0,0,0,.08))}
-
 .category[data-cat="restaurant"]{background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700')}
 .category[data-cat="cinema"]{background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700')}
 .category[data-cat="bowling"]{background-image:url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=700')}
@@ -76,13 +75,8 @@ button,select,input{font:inherit}
 .category[data-cat="concert"]{background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700')}
 .category[data-cat="musee"]{background-image:url('https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=700')}
 .category[data-cat="zoo"]{background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?w=700')}
-
-.category[data-cat="grands-parcs"]{
- background-image:url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=700')
-}
-.category[data-cat="parcs-aquatiques"]{
- background-image:url('https://images.unsplash.com/photo-1560090995-01632a28895b?w=700')
-}
+.category[data-cat="grands-parcs"]{background-image:url('https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=700')}
+.category[data-cat="parcs-aquatiques"]{background-image:url('https://images.unsplash.com/photo-1560090995-01632a28895b?w=700')}
 
 .cinema-popcorn{position:absolute;right:7px;top:3px;width:65px;height:75px;pointer-events:none}
 .popcorn-bucket{
@@ -166,12 +160,8 @@ button,select,input{font:inherit}
   <button class="category" data-cat="concert" onclick="chooseCategory('concert',this)"><span class="emoji">🎤</span><strong>SALLES DE CONCERT</strong></button>
   <button class="category" data-cat="musee" onclick="chooseCategory('musee',this)"><span class="emoji">🏛️</span><strong>MUSÉES</strong></button>
   <button class="category" data-cat="zoo" onclick="chooseCategory('zoo',this)"><span class="emoji">🦁</span><strong>ZOOS & PARCS ANIMALIERS</strong></button>
-  <button class="category" data-cat="grands-parcs" onclick="chooseCategory('grands-parcs',this)">
-   <span class="emoji">🎢</span><strong>GRANDS PARCS D'ATTRACTIONS</strong>
-  </button>
-  <button class="category" data-cat="parcs-aquatiques" onclick="chooseCategory('parcs-aquatiques',this)">
-   <span class="emoji">🏝️</span><strong>PARCS AQUATIQUES</strong>
-  </button>
+  <button class="category" data-cat="grands-parcs" onclick="chooseCategory('grands-parcs',this)"><span class="emoji">🎢</span><strong>GRANDS PARCS D'ATTRACTIONS</strong></button>
+  <button class="category" data-cat="parcs-aquatiques" onclick="chooseCategory('parcs-aquatiques',this)"><span class="emoji">🏝️</span><strong>PARCS AQUATIQUES</strong></button>
  </div>
 </section>
 
@@ -201,35 +191,35 @@ const categories={
  "parcs-aquatiques":{title:"PARCS AQUATIQUES",query:['["leisure"="water_park"]','["tourism"="water_park"]']}
 };
 
-/* GRANDS PARCS : TOUJOURS VISIBLES, QUELLE QUE SOIT LA DISTANCE GPS */
+/* COORDONNÉES DES GRANDS PARCS */
 const majorParks=[
- {id:"park-disney",name:"Disneyland Paris",city:"Chessy",country:"France",website:"https://www.disneylandparis.com/"},
- {id:"park-europa",name:"Europa-Park",city:"Rust",country:"Allemagne",website:"https://www.europapark.de/"},
- {id:"park-asterix",name:"Parc Astérix",city:"Plailly",country:"France",website:"https://www.parcasterix.fr/"},
- {id:"park-futuroscope",name:"Futuroscope",city:"Chasseneuil-du-Poitou",country:"France",website:"https://www.futuroscope.com/"},
- {id:"park-puy",name:"Puy du Fou",city:"Les Epesses",country:"France",website:"https://www.puydufou.com/"},
- {id:"park-portaventura",name:"PortAventura World",city:"Salou",country:"Espagne",website:"https://www.portaventuraworld.com/"},
- {id:"park-walibi",name:"Walibi Rhône-Alpes",city:"Les Avenières",country:"France",website:"https://www.walibi.fr/"},
- {id:"park-nigloland",name:"Nigloland",city:"Dolancourt",country:"France",website:"https://www.nigloland.fr/"},
- {id:"park-walygator",name:"Walygator Grand Est",city:"Maizières-lès-Metz",country:"France",website:"https://www.walygatorparc.com/"},
- {id:"park-pal",name:"Le PAL",city:"Saint-Pourçain-sur-Besbre",country:"France",website:"https://www.lepal.com/"},
- {id:"park-fraispertuis",name:"Fraispertuis-City",city:"Jeanmenil",country:"France",website:"https://www.fraispertuis-city.fr/"}
+ {id:"park-disney",name:"Disneyland Paris",city:"Chessy",country:"France",lat:48.8674,lon:2.7836,website:"https://www.disneylandparis.com/"},
+ {id:"park-europa",name:"Europa-Park",city:"Rust",country:"Allemagne",lat:48.267,lon:7.722,website:"https://www.europapark.de/"},
+ {id:"park-asterix",name:"Parc Astérix",city:"Plailly",country:"France",lat:49.135,lon:2.571,website:"https://www.parcasterix.fr/"},
+ {id:"park-futuroscope",name:"Futuroscope",city:"Chasseneuil-du-Poitou",country:"France",lat:46.669,lon:0.369,website:"https://www.futuroscope.com/"},
+ {id:"park-puy",name:"Puy du Fou",city:"Les Epesses",country:"France",lat:46.891,lon:-1.11,website:"https://www.puydufou.com/"},
+ {id:"park-portaventura",name:"PortAventura World",city:"Salou",country:"Espagne",lat:41.087,lon:1.157,website:"https://www.portaventuraworld.com/"},
+ {id:"park-walibi",name:"Walibi Rhône-Alpes",city:"Les Avenières",country:"France",lat:45.621,lon:5.57,website:"https://www.walibi.fr/"},
+ {id:"park-nigloland",name:"Nigloland",city:"Dolancourt",country:"France",lat:48.267,lon:4.613,website:"https://www.nigloland.fr/"},
+ {id:"park-walygator",name:"Walygator Grand Est",city:"Maizières-lès-Metz",country:"France",lat:49.211,lon:6.16,website:"https://www.walygatorparc.com/"},
+ {id:"park-pal",name:"Le PAL",city:"Saint-Pourçain-sur-Besbre",country:"France",lat:46.503,lon:3.635,website:"https://www.lepal.com/"},
+ {id:"park-fraispertuis",name:"Fraispertuis-City",city:"Jeanmenil",country:"France",lat:48.306,lon:6.764,website:"https://www.fraispertuis-city.fr/"}
 ];
 
-/* PARCS AQUATIQUES : TOUJOURS VISIBLES, SANS GPS */
+/* COORDONNÉES DES PARCS AQUATIQUES */
 const waterParks=[
- {id:"water-aquascope",name:"Aquascope – Futuroscope",city:"Chasseneuil-du-Poitou",country:"France",website:"https://www.aquascope.fr/",activities:"Parc aquatique indoor • Toboggans • Univers immersifs"},
- {id:"water-caribe",name:"Caribe Aquatic Park – PortAventura",city:"Salou",country:"Espagne",website:"https://www.portaventuraworld.com/",activities:"Parc aquatique • Toboggans • Piscines • Rivière tranquille"},
- {id:"water-rulantica",name:"Rulantica – Europa-Park",city:"Rust",country:"Allemagne",website:"https://www.europapark.de/en/rulantica",activities:"Univers aquatique • Toboggans • Piscines intérieures et extérieures"},
- {id:"water-ogliss",name:"O'Gliss Park",city:"Le Bernard",country:"France",website:"https://www.oglisspark.fr/",activities:"Parc aquatique • Toboggans • Espaces de détente"},
- {id:"water-wave",name:"Wave Island",city:"Monteux",country:"France",website:"https://www.waveisland.fr/",activities:"Parc aquatique • Toboggans • Vagues artificielles"},
- {id:"water-aquaboulevard",name:"Aquaboulevard",city:"Paris",country:"France",website:"https://www.aquaboulevard.fr/",activities:"Parc aquatique urbain • Bassins • Toboggans"},
- {id:"water-atlantic",name:"Atlantic Park",city:"Seignosse",country:"France",website:"https://www.atlantic-park.com/",activities:"Parc aquatique • Toboggans • Bassins"},
- {id:"water-aqualand-cap",name:"Aqualand Cap d'Agde",city:"Agde",country:"France",website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
- {id:"water-aqualand-frejus",name:"Aqualand Fréjus",city:"Fréjus",country:"France",website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
- {id:"water-aqualand-stcyprien",name:"Aqualand Saint-Cyprien",city:"Saint-Cyprien",country:"France",website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
- {id:"water-aqualand-ste",name:"Aqualand Sainte-Maxime",city:"Sainte-Maxime",country:"France",website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
- {id:"water-center-villages",name:"Aqua Mundo – Villages Nature Paris",city:"Villeneuve-le-Comte",country:"France",website:"https://www.centerparcs.fr/",activities:"Espace aquatique couvert • Piscines • Jeux d'eau"}
+ {id:"water-aquascope",name:"Aquascope – Futuroscope",city:"Chasseneuil-du-Poitou",country:"France",lat:46.669,lon:0.369,website:"https://www.aquascope.fr/",activities:"Parc aquatique indoor • Toboggans • Univers immersifs"},
+ {id:"water-caribe",name:"Caribe Aquatic Park – PortAventura",city:"Salou",country:"Espagne",lat:41.087,lon:1.157,website:"https://www.portaventuraworld.com/",activities:"Parc aquatique • Toboggans • Piscines • Rivière tranquille"},
+ {id:"water-rulantica",name:"Rulantica – Europa-Park",city:"Rust",country:"Allemagne",lat:48.267,lon:7.722,website:"https://www.europapark.de/en/rulantica",activities:"Univers aquatique • Toboggans • Piscines intérieures et extérieures"},
+ {id:"water-ogliss",name:"O'Gliss Park",city:"Le Bernard",country:"France",lat:46.43,lon:-1.48,website:"https://www.oglisspark.fr/",activities:"Parc aquatique • Toboggans • Espaces de détente"},
+ {id:"water-wave",name:"Wave Island",city:"Monteux",country:"France",lat:44.001,lon:4.965,website:"https://www.waveisland.fr/",activities:"Parc aquatique • Toboggans • Vagues artificielles"},
+ {id:"water-aquaboulevard",name:"Aquaboulevard",city:"Paris",country:"France",lat:48.831,lon:2.276,website:"https://www.aquaboulevard.fr/",activities:"Parc aquatique urbain • Bassins • Toboggans"},
+ {id:"water-atlantic",name:"Atlantic Park",city:"Seignosse",country:"France",lat:43.70,lon:-1.44,website:"https://www.atlantic-park.com/",activities:"Parc aquatique • Toboggans • Bassins"},
+ {id:"water-aqualand-cap",name:"Aqualand Cap d'Agde",city:"Agde",country:"France",lat:43.286,lon:3.48,website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
+ {id:"water-aqualand-frejus",name:"Aqualand Fréjus",city:"Fréjus",country:"France",lat:43.43,lon:6.73,website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
+ {id:"water-aqualand-stcyprien",name:"Aqualand Saint-Cyprien",city:"Saint-Cyprien",country:"France",lat:42.62,lon:3.0,website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
+ {id:"water-aqualand-ste",name:"Aqualand Sainte-Maxime",city:"Sainte-Maxime",country:"France",lat:43.31,lon:6.64,website:"https://www.aqualand.fr/",activities:"Parc aquatique • Toboggans • Attractions aquatiques"},
+ {id:"water-center-villages",name:"Aqua Mundo – Villages Nature Paris",city:"Villeneuve-le-Comte",country:"France",lat:48.84,lon:2.83,website:"https://www.centerparcs.fr/",activities:"Espace aquatique couvert • Piscines • Jeux d'eau"}
 ];
 
 const manualPlaces=[
@@ -258,9 +248,9 @@ function chooseCategory(cat,button){
   currentPlaces=getManualPlaces(cat);
   renderPlaces(currentPlaces);
   if(cat==="grands-parcs"){
-   setStatus("Les grands parcs sont affichés, même sans géolocalisation et hors de ton rayon GPS.");
+   setStatus("Les grands parcs sont affichés. Active le GPS pour calculer les kilomètres depuis ta position.");
   }else if(cat==="parcs-aquatiques"){
-   setStatus("Les parcs aquatiques référencés sont affichés, même sans géolocalisation et hors de ton rayon GPS.");
+   setStatus("Les parcs aquatiques sont affichés. Active le GPS pour calculer les kilomètres depuis ta position.");
   }else{
    setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
   }
@@ -287,10 +277,15 @@ function distanceKm(lat1,lon1,lat2,lon2){
 
 function getManualPlaces(cat){
  if(cat==="grands-parcs"){
-  return majorParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"attractions",distance:null,activities:"Parc d'attractions • Site officiel • Billetterie et tarifs"}));
+  return majorParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"attractions",
+   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,
+   activities:"Parc d'attractions • Site officiel • Billetterie et tarifs"}))
+   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  }
  if(cat==="parcs-aquatiques"){
-  return waterParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"aquatique",distance:null}));
+  return waterParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"aquatique",
+   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null}))
+   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  }
  return manualPlaces.filter(p=>p.categories.includes(cat)).map(p=>({...p,manual:true,distance:null}));
 }
@@ -340,9 +335,9 @@ async function searchPlaces(){
  renderPlaces(currentPlaces);
 
  if(selectedCategory==="grands-parcs"){
-  setStatus("Les grands parcs connus sont affichés sans limite de distance, avec les éventuels parcs à thème proches.");
+  setStatus("Tous les grands parcs restent affichés, classés par distance depuis ta position GPS.");
  }else if(selectedCategory==="parcs-aquatiques"){
-  setStatus("Les parcs aquatiques référencés sont affichés sans limite de distance, avec les éventuels parcs proches.");
+  setStatus("Tous les parcs aquatiques restent affichés, classés par distance depuis ta position GPS.");
  }else{
   setStatus(data?nearby.length+" établissement(s) trouvé(s), plus "+missingManual.length+" fiche(s) permanente(s).":"Recherche automatique indisponible. Les fiches permanentes restent affichées.");
  }
@@ -395,7 +390,9 @@ function renderPlaces(places){
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
   const distanceText=featured
-   ?(water?"PARC AQUATIQUE RÉFÉRENCÉ · HORS RAYON GPS":"GRAND PARC RÉFÉRENCÉ · HORS RAYON GPS")
+   ?(place.distance!==null&&place.distance!==undefined
+      ?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)"
+      :"Active le GPS pour calculer la distance")
    :manual?"Fiche permanente – "+escapeHTML(place.city)
    :place.distance.toFixed(1)+" km de ta position";
 
