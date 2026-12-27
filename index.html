@@ -1,11 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
+
+<!-- ICÔNE OUT-FUN SUR IPHONE -->
+<link rel="icon" type="image/png" href="https://i.postimg.cc/CxzwTrMG/3EA7E08F-1E0F-4F5C-AE77-0DAC2C7ABE23.png">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/CxzwTrMG/3EA7E08F-1E0F-4F5C-AE77-0DAC2C7ABE23.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OUT-FUN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <title>OUT-FUN ♛</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--gold:#d8b66d;--black:#080808}
@@ -26,7 +34,7 @@ header{text-align:center;padding:22px 12px 12px}
  isolation:isolate;
 }
 
-/* 🌊 EAU ANIMÉE SUR L'IMAGE */
+/* EAU ANIMÉE */
 .hero-image::before,
 .hero-image::after{
  content:"";
@@ -39,26 +47,14 @@ header{text-align:center;padding:22px 12px 12px}
 .hero-image::before{
  bottom:0;
  height:48%;
- background:
-  repeating-linear-gradient(
-   176deg,
-   transparent 0 12px,
-   rgba(255,230,160,.28) 13px,
-   transparent 16px 27px
-  );
+ background:repeating-linear-gradient(176deg,transparent 0 12px,rgba(255,230,160,.28) 13px,transparent 16px 27px);
  mix-blend-mode:screen;
  animation:outFunWaves 6s ease-in-out infinite alternate;
 }
 .hero-image::after{
  bottom:5%;
  height:35%;
- background:
-  repeating-linear-gradient(
-   3deg,
-   transparent 0 9px,
-   rgba(255,255,255,.2) 10px,
-   transparent 13px 22px
-  );
+ background:repeating-linear-gradient(3deg,transparent 0 9px,rgba(255,255,255,.2) 10px,transparent 13px 22px);
  filter:blur(1px);
  opacity:.7;
  animation:outFunShimmer 4s ease-in-out infinite alternate;
@@ -117,35 +113,26 @@ button,select,input{font:inherit}
 .category[data-cat="parcs-aquatiques"]{background-image:url('https://images.unsplash.com/photo-1560090995-01632a28895b?w=700')}
 
 /* ANIMATIONS DES RUBRIQUES */
-.motion{
- position:absolute;top:7px;left:0;right:0;height:68px;
- display:flex;align-items:center;justify-content:center;
- pointer-events:none;font-style:normal
-}
+.motion{position:absolute;top:7px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;pointer-events:none;font-style:normal}
 .motion span{display:inline-block;filter:drop-shadow(0 3px 4px #000)}
-
-/* RESTAURANT */
 .cutlery{gap:13px;font-size:35px}
 .cutlery .fork{animation:forkMove 1.8s ease-in-out infinite}
 .cutlery .knife{animation:knifeMove 1.8s ease-in-out infinite .3s}
 @keyframes forkMove{0%,100%{transform:rotate(-17deg) translateY(0)}50%{transform:rotate(17deg) translateY(-7px)}}
 @keyframes knifeMove{0%,100%{transform:rotate(15deg) translateY(-2px)}50%{transform:rotate(-15deg) translateY(5px)}}
 
-/* BOWLING */
 .bowling-motion{justify-content:center;gap:5px}
 .bowling-motion .ball{font-size:27px;animation:ballRoll 2.8s ease-in-out infinite;z-index:3}
 .bowling-motion .pins{font-size:27px;animation:pinsFall 2.8s ease-in-out infinite;transform-origin:bottom center}
 @keyframes ballRoll{0%{transform:translate(-35px,15px) rotate(0deg)}38%{transform:translate(3px,0) rotate(360deg)}55%,100%{transform:translate(3px,0) rotate(360deg)}}
 @keyframes pinsFall{0%,35%{transform:rotate(0) translateY(0)}48%{transform:rotate(65deg) translateY(8px)}65%,100%{transform:rotate(65deg) translateY(8px)}}
 
-/* PISCINE */
 .swim-motion{font-size:34px;gap:4px}
 .swim-motion .swimmer{animation:swimMove 2.2s ease-in-out infinite}
 .swim-motion .waves{font-size:25px;animation:waveMove 1.2s ease-in-out infinite}
 @keyframes swimMove{0%,100%{transform:translateX(-13px) translateY(3px) rotate(-8deg)}50%{transform:translateX(13px) translateY(-5px) rotate(8deg)}}
 @keyframes waveMove{0%,100%{transform:translateY(3px) scaleX(.9)}50%{transform:translateY(-3px) scaleX(1.15)}}
 
-/* CINÉMA */
 .cinema-popcorn{position:absolute;right:7px;top:3px;width:65px;height:75px;pointer-events:none}
 .popcorn-bucket{position:absolute;bottom:2px;left:19px;width:30px;height:34px;background:repeating-linear-gradient(90deg,#c51f26 0 7px,#fff 7px 14px);clip-path:polygon(5% 0,95% 0,78% 100%,22% 100%);border:2px solid #fff0d0;filter:drop-shadow(0 3px 4px #000)}
 .popcorn-rim{position:absolute;bottom:34px;left:16px;width:36px;height:9px;background:#fff1cf;border:2px solid #c8a66a;border-radius:50%}
@@ -156,72 +143,48 @@ button,select,input{font:inherit}
 .popcorn-grain:nth-child(4){left:22px;top:28px;animation-delay:1.1s}
 @keyframes popcornJump{0%,100%{transform:translateY(4px) rotate(-8deg)}50%{transform:translateY(-13px) rotate(15deg)}}
 
-/* JEUX */
 .game-motion{font-size:37px}
 .game-motion span{animation:controllerMove 1.7s ease-in-out infinite}
 @keyframes controllerMove{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(9deg) translateY(-6px)}}
-
-/* MULTI-ACTIVITÉS */
 .target-motion{font-size:35px}
 .target-motion span{animation:targetSpin 3s linear infinite}
 @keyframes targetSpin{to{transform:rotate(360deg)}}
-
-/* KARTING */
 .kart-motion{font-size:37px;justify-content:flex-start;padding-left:8px}
 .kart-motion span{animation:kartDrive 2.5s ease-in-out infinite}
 @keyframes kartDrive{0%{transform:translateX(-5px) rotate(-3deg)}50%{transform:translateX(105px) rotate(3deg)}100%{transform:translateX(-5px) rotate(-3deg)}}
-
-/* PARCS */
 .tree-motion{font-size:38px}
 .tree-motion span{animation:treeSway 2.5s ease-in-out infinite;transform-origin:bottom center}
 @keyframes treeSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-
-/* ESCAPE GAME */
 .lock-motion{font-size:38px}
 .lock-motion span{animation:lockOpen 2.5s ease-in-out infinite}
 @keyframes lockOpen{0%,25%,100%{transform:rotate(0) translateY(0)}50%,75%{transform:rotate(-22deg) translateY(-5px)}}
-
-/* THÉÂTRE */
 .curtain-motion{font-size:36px;gap:18px}
 .curtain-motion .left{animation:curtainLeft 3s ease-in-out infinite}
 .curtain-motion .right{animation:curtainRight 3s ease-in-out infinite}
 @keyframes curtainLeft{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
 @keyframes curtainRight{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
-
-/* CONCERT */
 .music-motion{font-size:34px;gap:10px}
 .music-motion .mic{animation:micMove 1.8s ease-in-out infinite}
 .music-motion .note{font-size:23px;animation:noteFloat 1.5s ease-in-out infinite}
 .music-motion .note:last-child{animation-delay:.6s}
 @keyframes micMove{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-6px)}}
 @keyframes noteFloat{0%,100%{transform:translateY(5px);opacity:.5}50%{transform:translateY(-9px);opacity:1}}
-
-/* MUSÉE */
 .art-motion{font-size:36px}
 .art-motion span{animation:artGlow 2.5s ease-in-out infinite}
 @keyframes artGlow{0%,100%{filter:drop-shadow(0 0 2px #d8b66d)}50%{filter:drop-shadow(0 0 13px #ffe4a0) brightness(1.4)}}
-
-/* ZOO */
 .zoo-motion{font-size:37px}
 .zoo-motion span{animation:animalMove 2s ease-in-out infinite}
 @keyframes animalMove{0%,100%{transform:translateY(2px) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg)}}
-
-/* PARC D'ATTRACTIONS */
 .wheel-motion{font-size:42px}
 .wheel-motion span{animation:wheelSpin 5s linear infinite}
 @keyframes wheelSpin{to{transform:rotate(360deg)}}
-
-/* PARC AQUATIQUE */
 .water-motion{font-size:36px;gap:5px}
 .water-motion .slide{animation:slideMove 2s ease-in-out infinite}
 .water-motion .splash{animation:splashMove 1.1s ease-in-out infinite}
 @keyframes slideMove{0%,100%{transform:translateY(2px) rotate(-8deg)}50%{transform:translateY(-5px) rotate(8deg)}}
 @keyframes splashMove{0%,100%{transform:translateY(4px) scale(.9)}50%{transform:translateY(-5px) scale(1.15)}}
 
-@media(prefers-reduced-motion:reduce){
- .motion span,.popcorn-grain{animation:none!important}
-}
-
+@media(prefers-reduced-motion:reduce){.motion span,.popcorn-grain{animation:none!important}}
 .status{color:#e5c986;font-size:13px;line-height:1.5;margin-top:12px}
 .results{display:grid;gap:12px}
 .place{border:1px solid #9c793e;border-radius:13px;padding:14px;background:rgba(0,0,0,.88)}
@@ -251,11 +214,9 @@ button,select,input{font:inherit}
  <div class="logo">♛ OUT-FUN ♛</div>
  <div class="subtitle">VOS SORTIES • VOTRE UNIVERS</div>
 </header>
-
 <section class="hero">
  <div class="hero-image" role="img" aria-label="Fond d’écran OUT-FUN animé"></div>
 </section>
-
 <main class="container">
 <section class="panel">
  <h2>♛ TROUVER UNE SORTIE</h2>
@@ -276,12 +237,10 @@ button,select,input{font:inherit}
 <section class="panel">
  <h2>LES UNIVERS</h2>
  <div class="categories">
-
   <button class="category" data-cat="restaurant" onclick="chooseCategory('restaurant',this)">
    <span class="motion cutlery"><span class="fork">🍴</span><span class="knife">🔪</span></span>
    <span class="emoji">🍽️</span><strong>RESTAURANTS</strong>
   </button>
-
   <button class="category" data-cat="cinema" onclick="chooseCategory('cinema',this)">
    <span class="emoji">🎬</span><strong>CINÉMAS</strong>
    <span class="cinema-popcorn" aria-hidden="true">
@@ -290,72 +249,58 @@ button,select,input{font:inherit}
     <span class="popcorn-rim"></span><span class="popcorn-bucket"></span>
    </span>
   </button>
-
   <button class="category" data-cat="bowling" onclick="chooseCategory('bowling',this)">
    <span class="motion bowling-motion"><span class="ball">🔵</span><span class="pins">🎳</span></span>
    <span class="emoji">🎳</span><strong>BOWLING</strong>
   </button>
-
   <button class="category" data-cat="piscine" onclick="chooseCategory('piscine',this)">
    <span class="motion swim-motion"><span class="swimmer">🏊</span><span class="waves">🌊</span></span>
    <span class="emoji">🏊</span><strong>PISCINES</strong>
   </button>
-
   <button class="category" data-cat="loisirs" onclick="chooseCategory('loisirs',this)">
    <span class="motion game-motion"><span>🎮</span></span>
    <span class="emoji">🎮</span><strong>JEUX & LOISIRS</strong>
   </button>
-
   <button class="category" data-cat="multi" onclick="chooseCategory('multi',this)">
    <span class="motion target-motion"><span>🎯</span></span>
    <span class="emoji">🎯</span><strong>COMPLEXES MULTI-ACTIVITÉS</strong>
   </button>
-
   <button class="category" data-cat="karting" onclick="chooseCategory('karting',this)">
    <span class="motion kart-motion"><span>🏎️</span></span>
    <span class="emoji">🏎️</span><strong>KARTING</strong>
   </button>
-
   <button class="category" data-cat="parcs" onclick="chooseCategory('parcs',this)">
    <span class="motion tree-motion"><span>🌳</span></span>
    <span class="emoji">🌳</span><strong>PARCS & ACTIVITÉS</strong>
   </button>
-
   <button class="category" data-cat="escape" onclick="chooseCategory('escape',this)">
    <span class="motion lock-motion"><span>🔐</span></span>
    <span class="emoji">🔐</span><strong>ESCAPE GAME</strong>
   </button>
-
   <button class="category" data-cat="theatre" onclick="chooseCategory('theatre',this)">
    <span class="motion curtain-motion"><span class="left">🎭</span><span class="right">🎭</span></span>
    <span class="emoji">🎭</span><strong>THÉÂTRES</strong>
   </button>
-
   <button class="category" data-cat="concert" onclick="chooseCategory('concert',this)">
    <span class="motion music-motion"><span class="mic">🎤</span><span class="note">♪</span><span class="note">♫</span></span>
    <span class="emoji">🎤</span><strong>SALLES DE CONCERT</strong>
   </button>
-
   <button class="category" data-cat="musee" onclick="chooseCategory('musee',this)">
    <span class="motion art-motion"><span>🖼️</span></span>
    <span class="emoji">🏛️</span><strong>MUSÉES</strong>
   </button>
-
   <button class="category" data-cat="zoo" onclick="chooseCategory('zoo',this)">
    <span class="motion zoo-motion"><span>🦁</span></span>
    <span class="emoji">🦁</span><strong>ZOOS & PARCS ANIMALIERS</strong>
   </button>
-
   <button class="category" data-cat="grands-parcs" onclick="chooseCategory('grands-parcs',this)">
    <span class="motion wheel-motion"><span>🎡</span></span>
    <span class="emoji">🎢</span><strong>GRANDS PARCS D'ATTRACTIONS</strong>
   </button>
-
   <button class="category" data-cat="parcs-aquatiques" onclick="chooseCategory('parcs-aquatiques',this)">
    <span class="motion water-motion"><span class="slide">🛝</span><span class="splash">💦</span></span>
    <span class="emoji">🏝️</span><strong>PARCS AQUATIQUES</strong>
   </button>
-
  </div>
 </section>
 
@@ -385,7 +330,6 @@ const categories={
  "parcs-aquatiques":{title:"PARCS AQUATIQUES",query:['["leisure"="water_park"]','["tourism"="water_park"]']}
 };
 
-/* GRANDES SALLES DE CONCERT */
 const majorConcertHalls=[
  {id:"concert-ladefense",name:"Paris La Défense Arena",city:"Nanterre",country:"France",lat:48.8958,lon:2.2292,website:"https://www.parisladefense-arena.com/"},
  {id:"concert-accor",name:"Accor Arena",city:"Paris",country:"France",lat:48.8386,lon:2.3786,website:"https://www.accorarena.com/"},
@@ -401,7 +345,6 @@ const majorConcertHalls=[
  {id:"concert-nikaia",name:"Palais Nikaïa",city:"Nice",country:"France",lat:43.7040,lon:7.1920,website:"https://www.nikaia.fr/"}
 ];
 
-/* GRANDS PARCS */
 const majorParks=[
  {id:"park-disney",name:"Disneyland Paris",city:"Chessy",country:"France",lat:48.8674,lon:2.7836,website:"https://www.disneylandparis.com/"},
  {id:"park-europa",name:"Europa-Park",city:"Rust",country:"Allemagne",lat:48.267,lon:7.722,website:"https://www.europapark.de/"},
@@ -416,7 +359,6 @@ const majorParks=[
  {id:"park-fraispertuis",name:"Fraispertuis-City",city:"Jeanmenil",country:"France",lat:48.306,lon:6.764,website:"https://www.fraispertuis-city.fr/"}
 ];
 
-/* PARCS AQUATIQUES */
 const waterParks=[
  {id:"water-aquascope",name:"Aquascope – Futuroscope",city:"Chasseneuil-du-Poitou",country:"France",lat:46.669,lon:0.369,website:"https://www.aquascope.fr/",activities:"Parc aquatique indoor • Toboggans • Univers immersifs"},
  {id:"water-caribe",name:"Caribe Aquatic Park – PortAventura",city:"Salou",country:"Espagne",lat:41.087,lon:1.157,website:"https://www.portaventuraworld.com/",activities:"Parc aquatique • Toboggans • Piscines • Rivière tranquille"},
@@ -432,7 +374,6 @@ const waterParks=[
  {id:"water-center-villages",name:"Aqua Mundo – Villages Nature Paris",city:"Villeneuve-le-Comte",country:"France",lat:48.84,lon:2.83,website:"https://www.centerparcs.fr/",activities:"Espace aquatique couvert • Piscines • Jeux d'eau"}
 ];
 
-/* ZOOS */
 const majorZoos=[
  {id:"zoo-beauval",name:"ZooParc de Beauval",city:"Saint-Aignan",country:"France",lat:47.249,lon:1.354,website:"https://www.zoobeauval.com/"},
  {id:"zoo-fleche",name:"Zoo de La Flèche",city:"La Flèche",country:"France",lat:47.697,lon:-0.075,website:"https://www.zoo-la-fleche.com/"},
@@ -464,9 +405,7 @@ const manualPlaces=[
 
 let selectedCategory=null,userLat=null,userLon=null,currentPlaces=[];
 
-function setStatus(message){
- document.getElementById("status").textContent=message;
-}
+function setStatus(message){document.getElementById("status").textContent=message}
 
 function chooseCategory(cat,button){
  selectedCategory=cat;
@@ -479,32 +418,18 @@ function chooseCategory(cat,button){
   currentPlaces=getManualPlaces(cat);
   renderPlaces(currentPlaces);
   if(["zoo","grands-parcs","parcs-aquatiques","concert"].includes(cat)){
-   const labels={
-    zoo:"Les grands zoos sont affichés.",
-    "grands-parcs":"Les grands parcs sont affichés.",
-    "parcs-aquatiques":"Les parcs aquatiques sont affichés.",
-    concert:"Les grandes salles de concert sont affichées."
-   };
+   const labels={zoo:"Les grands zoos sont affichés.","grands-parcs":"Les grands parcs sont affichés.","parcs-aquatiques":"Les parcs aquatiques sont affichés.","concert":"Les grandes salles de concert sont affichées."};
    setStatus(labels[cat]+" Active le GPS pour calculer les kilomètres depuis ta position.");
-  }else{
-   setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
-  }
+  }else setStatus("Catégorie choisie. Appuie sur AUTOUR DE MOI pour rechercher les établissements proches.");
  }
 }
 
 function locateMe(){
- if(!navigator.geolocation){
-  setStatus("La géolocalisation n'est pas disponible.");
-  return;
- }
+ if(!navigator.geolocation){setStatus("La géolocalisation n'est pas disponible.");return}
  setStatus("Recherche de ta position...");
  navigator.geolocation.getCurrentPosition(position=>{
-  userLat=position.coords.latitude;
-  userLon=position.coords.longitude;
-  if(!selectedCategory){
-   setStatus("Position trouvée ! Choisis une catégorie.");
-   return;
-  }
+  userLat=position.coords.latitude;userLon=position.coords.longitude;
+  if(!selectedCategory){setStatus("Position trouvée ! Choisis une catégorie.");return}
   searchPlaces();
  },()=>setStatus("Position non disponible. Autorise la localisation dans les réglages de Safari."),
  {enableHighAccuracy:true,timeout:15000,maximumAge:60000});
@@ -518,35 +443,14 @@ function distanceKm(lat1,lon1,lat2,lon2){
 }
 
 function getManualPlaces(cat){
- if(cat==="concert"){
-  return majorConcertHalls.map(p=>({...p,manual:true,featuredConcert:true,
-   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,
-   activities:"Grande salle de spectacle • Concerts • Événements"}))
-   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
- }
- if(cat==="zoo"){
-  return majorZoos.map(p=>({...p,manual:true,featuredZoo:true,
-   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,
-   activities:"Zoo • Parc animalier • Visites et découverte des animaux"}))
-   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
- }
- if(cat==="grands-parcs"){
-  return majorParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"attractions",
-   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,
-   activities:"Parc d'attractions • Site officiel • Billetterie et tarifs"}))
-   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
- }
- if(cat==="parcs-aquatiques"){
-  return waterParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"aquatique",
-   distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null}))
-   .sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
- }
+ if(cat==="concert")return majorConcertHalls.map(p=>({...p,manual:true,featuredConcert:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Grande salle de spectacle • Concerts • Événements"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
+ if(cat==="zoo")return majorZoos.map(p=>({...p,manual:true,featuredZoo:true,distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Zoo • Parc animalier • Visites et découverte des animaux"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
+ if(cat==="grands-parcs")return majorParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"attractions",distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null,activities:"Parc d'attractions • Site officiel • Billetterie et tarifs"})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
+ if(cat==="parcs-aquatiques")return waterParks.map(p=>({...p,manual:true,featuredPark:true,parkType:"aquatique",distance:userLat!==null?distanceKm(userLat,userLon,p.lat,p.lon):null})).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  return manualPlaces.filter(p=>p.categories.includes(cat)).map(p=>({...p,manual:true,distance:null}));
 }
 
-function normalizeName(value){
- return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-}
+function normalizeName(value){return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
 
 async function searchPlaces(){
  if(!selectedCategory||userLat===null)return;
@@ -555,24 +459,15 @@ async function searchPlaces(){
  const around=`(around:${radius*1000},${userLat},${userLon})`;
  const blocks=selectors.flatMap(selector=>["node","way","relation"].map(type=>type+selector+around));
  const query=`[out:json][timeout:40];(${blocks.join(";")};);out center tags;`;
- const endpoints=[
-  "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter"
- ];
+ const endpoints=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"];
  setStatus("Recherche des établissements à proximité...");
  document.getElementById("results").innerHTML='<div class="empty">Chargement des résultats...</div>';
  let data=null;
  for(const endpoint of endpoints){
   try{
-   const response=await fetch(endpoint,{
-    method:"POST",
-    headers:{"Content-Type":"application/x-www-form-urlencoded"},
-    body:"data="+encodeURIComponent(query)
-   });
+   const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(query)});
    if(!response.ok)continue;
-   data=await response.json();
-   break;
+   data=await response.json();break;
   }catch(e){}
  }
  let nearby=[];
@@ -580,127 +475,60 @@ async function searchPlaces(){
   nearby=data.elements.map(item=>{
    const tags=item.tags||{},lat=item.lat??item.center?.lat,lon=item.lon??item.center?.lon;
    if(lat===undefined||lon===undefined)return null;
-   return{
-    id:item.type+"-"+item.id,
-    tags,lat,lon,
-    name:tags.name||tags.brand||tags.operator||"Établissement sans nom",
-    distance:distanceKm(userLat,userLon,lat,lon),
-    manual:false
-   };
-  }).filter(p=>p&&p.distance<=radius)
-    .filter((p,i,arr)=>arr.findIndex(x=>x.id===p.id)===i);
+   return{id:item.type+"-"+item.id,tags,lat,lon,name:tags.name||tags.brand||tags.operator||"Établissement sans nom",distance:distanceKm(userLat,userLon,lat,lon),manual:false};
+  }).filter(p=>p&&p.distance<=radius).filter((p,i,arr)=>arr.findIndex(x=>x.id===p.id)===i);
  }
-
  const permanent=getManualPlaces(selectedCategory);
  const nearbyNames=nearby.map(p=>normalizeName(p.name));
- const missingManual=permanent.filter(p=>
-  !nearbyNames.some(name=>
-   name===normalizeName(p.name)||
-   (name.length>5&&normalizeName(p.name).includes(name))||
-   (normalizeName(p.name).length>5&&name.includes(normalizeName(p.name)))
-  )
- );
-
+ const missingManual=permanent.filter(p=>!nearbyNames.some(name=>name===normalizeName(p.name)||(name.length>5&&normalizeName(p.name).includes(name))||(normalizeName(p.name).length>5&&name.includes(normalizeName(p.name)))));
  currentPlaces=[...nearby.sort((a,b)=>a.distance-b.distance),...missingManual];
- if(["concert","zoo","grands-parcs","parcs-aquatiques"].includes(selectedCategory)){
-  currentPlaces.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
- }
+ if(["concert","zoo","grands-parcs","parcs-aquatiques"].includes(selectedCategory))currentPlaces.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  renderPlaces(currentPlaces);
-
- if(selectedCategory==="grands-parcs"){
-  setStatus("Tous les grands parcs restent affichés, classés par distance depuis ta position GPS.");
- }else if(selectedCategory==="parcs-aquatiques"){
-  setStatus("Tous les parcs aquatiques restent affichés, classés par distance depuis ta position GPS.");
- }else if(selectedCategory==="zoo"){
-  setStatus("Tous les grands zoos restent affichés, classés par distance depuis ta position GPS.");
- }else if(selectedCategory==="concert"){
-  setStatus("Toutes les grandes salles de concert restent affichées, classées par distance depuis ta position GPS.");
- }else{
-  setStatus(data?nearby.length+" établissement(s) trouvé(s), plus "+missingManual.length+" fiche(s) permanente(s).":"Recherche automatique indisponible. Les fiches permanentes restent affichées.");
- }
+ if(selectedCategory==="grands-parcs")setStatus("Tous les grands parcs restent affichés, classés par distance depuis ta position GPS.");
+ else if(selectedCategory==="parcs-aquatiques")setStatus("Tous les parcs aquatiques restent affichés, classés par distance depuis ta position GPS.");
+ else if(selectedCategory==="zoo")setStatus("Tous les grands zoos restent affichés, classés par distance depuis ta position GPS.");
+ else if(selectedCategory==="concert")setStatus("Toutes les grandes salles de concert restent affichées, classées par distance depuis ta position GPS.");
+ else setStatus(data?nearby.length+" établissement(s) trouvé(s), plus "+missingManual.length+" fiche(s) permanente(s).":"Recherche automatique indisponible. Les fiches permanentes restent affichées.");
 }
 
-function escapeHTML(value){
- return String(value||"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
-}
-
+function escapeHTML(value){return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function validURL(value){
  if(!value)return "";
- let url=value.trim();
- if(!/^https?:\/\//i.test(url))url="https://"+url;
+ let url=value.trim();if(!/^https?:\/\//i.test(url))url="https://"+url;
  try{return new URL(url).href}catch(e){return ""}
 }
-
-function googleSearchUrl(text){
- return "https://www.google.com/search?q="+encodeURIComponent(text);
-}
+function googleSearchUrl(text){return "https://www.google.com/search?q="+encodeURIComponent(text)}
 
 function renderPlaces(places){
  const results=document.getElementById("results");
- if(!places.length){
-  results.innerHTML='<div class="empty">Aucun établissement trouvé dans cette catégorie.</div>';
-  return;
- }
-
+ if(!places.length){results.innerHTML='<div class="empty">Aucun établissement trouvé dans cette catégorie.</div>';return}
  results.innerHTML=places.map(place=>{
   const manual=place.manual===true,t=place.tags||{},name=place.name;
-  const featured=place.featuredPark===true;
-  const concertVenue=place.featuredConcert===true;
-  const featuredZoo=place.featuredZoo===true;
+  const featured=place.featuredPark===true,concertVenue=place.featuredConcert===true,featuredZoo=place.featuredZoo===true;
   const water=featured&&place.parkType==="aquatique";
   const permanentVenue=featured||concertVenue||featuredZoo;
-
-  const address=permanentVenue
-   ?place.city+", "+place.country
-   :manual?place.address:[t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]].filter(Boolean).join(" ");
-
+  const address=permanentVenue?place.city+", "+place.country:manual?place.address:[t["addr:housenumber"],t["addr:street"],t["addr:postcode"],t["addr:city"]].filter(Boolean).join(" ");
   const website=manual?validURL(place.website):validURL(t.website||t["contact:website"]||t.url);
   const phone=manual?place.phone:(t.phone||t["contact:phone"]||"");
   const hours=manual?"":(t.opening_hours||"");
   const booking=permanentVenue?website:manual?validURL(place.booking):validURL(t.booking||t["contact:booking"]);
-
-  const destination=permanentVenue
-   ?encodeURIComponent(place.name+" "+place.city+" "+place.country)
-   :manual?encodeURIComponent(place.address):`${place.lat},${place.lon}`;
-
-  const mapUrl=permanentVenue
-   ?`https://www.google.com/maps/search/?api=1&query=${destination}`
-   :`https://www.google.com/maps/dir/?api=1&destination=${destination}`;
-
-  const wazeUrl=permanentVenue||manual
-   ?`https://waze.com/ul?q=${destination}&navigate=yes`
-   :`https://waze.com/ul?ll=${place.lat}%2C${place.lon}&navigate=yes`;
-
+  const destination=permanentVenue?encodeURIComponent(place.name+" "+place.city+" "+place.country):manual?encodeURIComponent(place.address):`${place.lat},${place.lon}`;
+  const mapUrl=permanentVenue?`https://www.google.com/maps/search/?api=1&query=${destination}`:`https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+  const wazeUrl=permanentVenue||manual?`https://waze.com/ul?q=${destination}&navigate=yes`:`https://waze.com/ul?ll=${place.lat}%2C${place.lon}&navigate=yes`;
   const reviewUrl=googleSearchUrl(name+" avis photos");
   let programLabel="",programUrl="";
-
   if(selectedCategory==="cinema"){programLabel="🎬 FILMS & SÉANCES";programUrl=website||googleSearchUrl(name+" films séances")}
   if(selectedCategory==="theatre"){programLabel="🎭 PROGRAMME";programUrl=website||googleSearchUrl(name+" programme")}
   if(selectedCategory==="concert"){programLabel="🎤 CONCERTS À VENIR";programUrl=website||googleSearchUrl(name+" concerts")}
   if(selectedCategory==="musee"){programLabel="🖼️ EXPOSITIONS & TARIFS";programUrl=website||googleSearchUrl(name+" expositions tarifs")}
   if(selectedCategory==="zoo"){programLabel="🦁 ANIMAUX & VISITES";programUrl=website||googleSearchUrl(name+" animaux horaires tarifs")}
-
-  if(featured){
-   programLabel=water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS";
-   programUrl=website||googleSearchUrl(name+" billets tarifs officiels");
-  }
-
+  if(featured){programLabel=water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS";programUrl=website||googleSearchUrl(name+" billets tarifs officiels")}
   const phoneLink=phone?"tel:"+phone.replace(/[^\d+]/g,""):"";
   const reservationUrl=booking||googleSearchUrl("réserver "+name+" "+(address||""));
-
   let distanceText;
-  if(featured||concertVenue||featuredZoo){
-   distanceText=place.distance!==null&&place.distance!==undefined
-    ?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)"
-    :"Active le GPS pour calculer la distance";
-  }else if(manual){
-   distanceText="Fiche permanente – "+escapeHTML(place.city);
-  }else{
-   distanceText=place.distance.toFixed(1)+" km de ta position";
-  }
-
+  if(featured||concertVenue||featuredZoo)distanceText=place.distance!==null&&place.distance!==undefined?place.distance.toFixed(0)+" km de ta position (à vol d'oiseau)":"Active le GPS pour calculer la distance";
+  else if(manual)distanceText="Fiche permanente – "+escapeHTML(place.city);
+  else distanceText=place.distance.toFixed(1)+" km de ta position";
   return `<article class="place">
    ${manual?'<span class="permanent">♛ '+(featuredZoo?"GRAND ZOO RÉFÉRENCÉ":featured?(water?"PARC AQUATIQUE RÉFÉRENCÉ":"GRAND PARC RÉFÉRENCÉ"):concertVenue?"GRANDE SALLE RÉFÉRENCÉE":"FICHE PERMANENTE OUT-FUN")+'</span>':""}
    <h3>${featuredZoo?"🦁 ":featured?(water?"🏝️ ":"🎢 "):concertVenue?"🎤 ":""}${escapeHTML(name)}</h3>
@@ -712,9 +540,7 @@ function renderPlaces(places){
    <div class="actions">
     ${website?`<a href="${escapeHTML(website)}" target="_blank" rel="noopener">🌐 SITE OFFICIEL</a>`:""}
     ${phoneLink?`<a href="${escapeHTML(phoneLink)}">☎️ APPELER</a>`:""}
-    ${featured
-     ?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS"}</a>`
-     :`<a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>`}
+    ${featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${water?"🏝️ BILLETTERIE & TARIFS":"🎟️ BILLETTERIE & TARIFS"}</a>`:`<a href="${escapeHTML(reservationUrl)}" target="_blank" rel="noopener">📅 RÉSERVER / INFOS</a>`}
     ${programLabel&&!featured?`<a href="${escapeHTML(programUrl)}" target="_blank" rel="noopener">${programLabel}</a>`:""}
     <a class="secondary" href="${mapUrl}" target="_blank" rel="noopener">📍 GOOGLE MAPS</a>
     <a class="secondary" href="${wazeUrl}" target="_blank" rel="noopener">🚘 WAZE</a>
@@ -723,15 +549,12 @@ function renderPlaces(places){
    ${!website?'<p class="small">Site internet non renseigné. Le bouton Réserver / Infos permet de rechercher les informations de cet établissement.</p>':""}
   </article>`;
  }).join("");
-
  filterResults();
 }
 
 function filterResults(){
  const term=document.getElementById("filter").value.toLowerCase().trim();
- document.querySelectorAll(".place").forEach(card=>
-  card.classList.toggle("hidden",!card.textContent.toLowerCase().includes(term))
- );
+ document.querySelectorAll(".place").forEach(card=>card.classList.toggle("hidden",!card.textContent.toLowerCase().includes(term)));
 }
 
 document.getElementById("radius").addEventListener("change",()=>{
